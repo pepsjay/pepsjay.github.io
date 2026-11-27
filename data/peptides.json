@@ -6,14 +6,15 @@
     "seller": "PGB/XCE",
     "sellerLink": "https://pgbsciences.com/",
     "batch": "PGB0013-GG2BT (Green Cap)",
+    "capColor": "#0f766e",
     "mass": "11mg",
     "purity": "99.2",
-    "reportUrl": "reports/tb4-10mg-iplnj-mwziplnj.jpeg",
+    "reportUrl": "https://verify.janoshik.com/tests/40823-TB4_10_mg_KKUEPAN1SVXD",
     "images": [
       "images/tb4-10mg-iplnj-1-mwziplnj.jpg",
       "images/tb4-10mg-iplnj-2-mwziplnj.jpg"
     ],
     "created": "2026-11-27T21:53:13.352Z",
-    "updated": "2026-11-27T21:58:09.069Z"
+    "updated": "2026-11-27T22:04:53.534Z"
   }
 ]
