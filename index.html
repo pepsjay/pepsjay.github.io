@@ -58,7 +58,7 @@
         <h2 class="group">${esc(g.name)} <span class="muted">${g.list.length > 1 ? g.list.length + ' sources' : ''}</span></h2>
         ${g.list.map(p => `
         <a class="card item" href="peptide.html?id=${encodeURIComponent(p.id)}">
-          <img src="${esc(safeUrl(p.images?.[0]))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+          <div class="vial">${vialSvg(p)}</div>
           <div class="body">
             <div class="name">${esc(p.seller) || esc(p.name)}</div>
             <div class="muted">${[p.batch ? 'Batch ' + esc(p.batch) : '', esc(p.mass), p.code ? esc(p.code.toUpperCase()) : ''].filter(Boolean).join(' · ')}</div>

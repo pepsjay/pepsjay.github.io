@@ -177,6 +177,7 @@ $('form').addEventListener('submit', async e => {
       seller: $('f_seller').value.trim(),
       sellerLink: $('f_sellerLink').value.trim(),
       batch: $('f_batch').value.trim(),
+      capColor: $('f_cap').value,
       mass: $('f_mass').value.trim(),
       purity: $('f_purity').value.trim(),
       reportUrl,
@@ -205,6 +206,8 @@ function resetForm() {
   editing = null;
   $('form').reset();
   $('f_id').value = '';
+  $('f_report').placeholder = 'https://…';
+  setCap(DEFAULT_CAP);
   $('formTitle').textContent = 'Add a peptide';
   $('submitBtn').textContent = 'Save peptide page';
   $('cancelEdit').style.display = 'none';
@@ -220,6 +223,7 @@ function startEdit(id) {
   $('f_seller').value = p.seller || '';
   $('f_sellerLink').value = p.sellerLink || '';
   $('f_batch').value = p.batch || '';
+  setCap(p.capColor || DEFAULT_CAP);
   $('f_mass').value = p.mass || '';
   $('f_purity').value = p.purity || '';
   $('f_report').value = p.reportUrl && /^https?:/.test(p.reportUrl) ? p.reportUrl : '';
@@ -288,6 +292,7 @@ function addSellerFor(id) {
   resetForm();
   $('f_name').value = p.name || '';
   $('f_mass').value = p.mass || '';
+  setCap(p.capColor || DEFAULT_CAP);
   $('formTitle').textContent = `Add another source for ${p.name}`;
   $('f_seller').focus();
   $('formTitle').scrollIntoView({ behavior: 'smooth' });
@@ -325,6 +330,24 @@ async function refreshList() {
 }
 
 function status(id, kind, msg) { const el = $(id); el.className = `status show ${kind}`; el.textContent = msg; }
+
+// ---------- cap color picker ----------
+function setCap(hex) {
+  hex = hexOk(hex);
+  $('f_cap').value = hex;
+  const named = CAP_COLORS.find(([, h]) => h.toLowerCase() === hex.toLowerCase());
+  $('capName').textContent = named ? `(${named[0]})` : `(custom ${hex})`;
+  document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.hex.toLowerCase() === hex.toLowerCase()));
+  $('capCustom').value = hex;
+  $('capPreview').innerHTML = vialSvg({ name: $('f_name').value || 'Peptide', capColor: hex });
+}
+$('swatches').innerHTML = CAP_COLORS.map(([n, h]) =>
+  `<button type="button" class="swatch" data-hex="${h}" title="${n}" aria-label="${n}" style="background:${h}"></button>`).join('') +
+  `<input type="color" id="capCustom" title="Custom color" aria-label="Custom color">`;
+$('swatches').addEventListener('click', e => { const b = e.target.closest('.swatch'); if (b) setCap(b.dataset.hex); });
+$('capCustom').addEventListener('input', e => setCap(e.target.value));
+$('f_name').addEventListener('input', () => setCap($('f_cap').value));
+setCap(DEFAULT_CAP);
 
 fillSettings();
 refreshList();
