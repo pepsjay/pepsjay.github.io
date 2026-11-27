@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peptide Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="./">Peptide Tracker</a>
+    <nav><a href="admin.html">Add / manage</a></nav>
+  </header>
+  <main>
+    <h1>Peptides</h1>
+    <p class="muted" id="count">Loading…</p>
+    <input class="search" id="q" type="search" placeholder="Search by name, seller, batch or QR code…">
+    <div class="grid" id="list"></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    // Short QR links look like ?k3x9 — forward to that peptide's page.
+    const short = location.search.slice(1).toLowerCase();
+    if (/^[a-z0-9]{3,8}$/.test(short)) {
+      document.querySelector('main').style.visibility = 'hidden';
+      loadPeptides().then(d => {
+        const p = d.find(x => x.code === short);
+        if (p) location.replace('peptide.html?id=' + encodeURIComponent(p.id));
+        else document.querySelector('main').style.visibility = '';
+      });
+    }
+    let all = [];
+    const list = document.getElementById('list');
+    const q = document.getElementById('q');
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const items = all.filter(p => !term ||
+        (p.name + ' ' + p.seller + ' ' + (p.code || '') + ' ' + (p.batch || '')).toLowerCase().includes(term));
+      const kinds = new Set(all.map(p => nameKey(p.name))).size;
+      document.getElementById('count').textContent =
+        `${kinds} peptide${kinds === 1 ? '' : 's'} · ${all.length} entr${all.length === 1 ? 'y' : 'ies'}`;
+      if (!items.length) {
+        list.innerHTML = `<div class="card empty" style="grid-column:1/-1">${
+          all.length ? 'No matches.' : 'Nothing here yet. Use “Add / manage” to create your first entry.'}</div>`;
+        return;
+      }
+      // Group entries by peptide; each seller/batch keeps its own card and page.
+      const groups = new Map();
+      for (const p of items) {
+        const k = nameKey(p.name);
+        if (!groups.has(k)) groups.set(k, { name: p.name, list: [] });
+        groups.get(k).list.push(p);
+      }
+      list.innerHTML = [...groups.values()]
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+        .map(g => `
+        <h2 class="group">${esc(g.name)} <span class="muted">${g.list.length > 1 ? g.list.length + ' sources' : ''}</span></h2>
+        ${g.list.map(p => `
+        <a class="card item" href="peptide.html?id=${encodeURIComponent(p.id)}">
+          <img src="${esc(safeUrl(p.images?.[0]))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+          <div class="body">
+            <div class="name">${esc(p.seller) || esc(p.name)}</div>
+            <div class="muted">${[p.batch ? 'Batch ' + esc(p.batch) : '', esc(p.mass), p.code ? esc(p.code.toUpperCase()) : ''].filter(Boolean).join(' · ')}</div>
+            <div style="margin-top:6px">${purityPill(p.purity)}</div>
+          </div>
+        </a>`).join('')}`).join('');
+    }
+
+    q.addEventListener('input', render);
+    loadPeptides().then(d => {
+      all = d.sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+      render();
+    });
+  </script>
+</body>
+</html>

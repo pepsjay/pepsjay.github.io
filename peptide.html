@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peptide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./">Peptide Tracker</a>
+    <nav><a href="./">All peptides</a></nav>
+  </header>
+  <main>
+    <div class="card" id="out"><p class="muted">Loading…</p></div>
+    <div class="card qr-box" id="qrSec" style="display:none;margin-top:16px">
+      <h2 style="margin-top:0">QR code</h2>
+      <img id="qrPic" alt="QR code" style="width:200px;height:auto;image-rendering:pixelated">
+      <p class="muted" style="margin:6px 0 12px">Press and hold the image to save it, or use the buttons.</p>
+      <p>
+        <button class="btn" id="saveVial">Save vial label</button>
+        <button class="btn secondary" id="saveFull">Save full label</button>
+      </p>
+    </div>
+    <div class="card" id="others" style="display:none;margin-top:16px"></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    const out = document.getElementById('out');
+
+    loadPeptides().then(all => {
+      const p = all.find(x => x.id === id);
+      if (!p) {
+        out.innerHTML = `<h1>Not found</h1><p class="muted">No peptide with this ID yet.
+          If you just added it, wait a minute for the site to update, then refresh.</p>`;
+        return;
+      }
+      document.title = p.name + ' · Peptide Tracker';
+      const report = safeUrl(p.reportUrl);
+      const imgs = (p.images || []).map(safeUrl).filter(Boolean);
+      out.innerHTML = `
+        <h1>${esc(p.name)}</h1>
+        <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
+        <dl class="facts">
+          <dt>Manufacturer / seller</dt><dd>${esc(p.seller) || '—'}</dd>
+          <dt>Seller contact</dt><dd style="word-break:break-word">${contactHtml(p.sellerLink)}</dd>
+          <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
+          <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
+          <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
+          <dt>Testing report</dt><dd>${report
+            ? `<a class="btn small" href="${esc(report)}" target="_blank" rel="noopener">Open report</a>`
+            : '—'}</dd>
+          <dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
+          <dt>Added</dt><dd>${fmtDate(p.created)}${p.updated ? ' · updated ' + fmtDate(p.updated) : ''}</dd>
+        </dl>
+        ${imgs.length ? `<div class="photos">${imgs.map(src =>
+          `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(p.name)} photo"></a>`
+        ).join('')}</div>` : ''}`;
+      showQR(p);
+      showOthers(p, all);
+    });
+
+    // QR for this page. The short link works from this site's own address, no settings needed.
+    function showQR(p) {
+      if (typeof qrcode === 'undefined') return;
+      const dir = location.origin + location.pathname.replace(/[^/]*$/, '');
+      const url = p.code ? `${dir}?${p.code}` : `${dir}peptide.html?id=${encodeURIComponent(p.id)}`;
+      const qr = makeQR(url);
+      const vial = vialLabelCanvas(p, qr);
+      document.getElementById('qrPic').src = vial.toDataURL('image/png');
+      document.getElementById('saveVial').onclick = () => saveCanvas(vial, `${p.code || p.id}-vial.png`);
+      document.getElementById('saveFull').onclick = () => saveCanvas(fullLabelCanvas(p, qr), `${p.code || p.id}-label.png`);
+      document.getElementById('qrSec').style.display = '';
+    }
+
+    // Other sellers/batches of the same peptide.
+    function showOthers(p, all) {
+      const others = all.filter(x => x.id !== p.id && nameKey(x.name) === nameKey(p.name))
+        .sort((a, b) => (parseFloat(b.purity) || 0) - (parseFloat(a.purity) || 0));
+      if (!others.length) return;
+      const box = document.getElementById('others');
+      box.innerHTML = `<h2 style="margin-top:0">Other entries for ${esc(p.name)}</h2>
+        <table><tbody>${others.map(o => `
+          <tr><td><a href="peptide.html?id=${encodeURIComponent(o.id)}"><b>${esc(o.seller) || '—'}</b></a><br>
+            <span class="muted">${[o.batch ? 'Batch ' + esc(o.batch) : '', esc(o.mass)].filter(Boolean).join(' · ')}</span></td>
+          <td style="text-align:right">${purityPill(o.purity)}</td></tr>`).join('')}</tbody></table>`;
+      box.style.display = '';
+    }
+  </script>
+</body>
+</html>

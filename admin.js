@@ -1,0 +1,330 @@
+// Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
+const $ = id => document.getElementById(id);
+const KEY = 'peptideTrackerSettings';
+let S = JSON.parse(localStorage.getItem(KEY) || '{}');
+let current = [];        // peptide list as last loaded from GitHub
+let editing = null;      // entry being edited, or null
+
+// ---------- settings ----------
+function guessBase(owner, repo) {
+  if (!owner || !repo) return '';
+  return repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
+    ? `https://${repo}/` : `https://${owner}.github.io/${repo}/`;
+}
+function fillSettings() {
+  // Guess owner/repo from the address if we're already on GitHub Pages.
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const guessOwner = m ? m[1] : '';
+  // /repo/admin.html → project site "repo"; /admin.html → user site "<owner>.github.io"
+  const segs = location.pathname.split('/').filter(Boolean);
+  const guessRepo = m ? (segs.length > 1 ? segs[0] : `${guessOwner}.github.io`) : '';
+  $('s_owner').value = S.owner || guessOwner;
+  $('s_repo').value = S.repo || guessRepo;
+  $('s_branch').value = S.branch || 'main';
+  $('s_base').value = S.base || guessBase($('s_owner').value, $('s_repo').value);
+  $('s_token').value = S.token || '';
+  if (!S.token) $('settingsBox').open = true;
+}
+function readSettings() {
+  S = {
+    owner: $('s_owner').value.trim(),
+    repo: $('s_repo').value.trim(),
+    branch: $('s_branch').value.trim() || 'main',
+    token: $('s_token').value.trim(),
+    base: $('s_base').value.trim(),
+  };
+  if (!S.base) S.base = guessBase(S.owner, S.repo);
+  if (S.base && !S.base.endsWith('/')) S.base += '/';
+  $('s_base').value = S.base;
+}
+['s_owner', 's_repo'].forEach(id => $(id).addEventListener('change', () => {
+  if (!S.base) $('s_base').value = guessBase($('s_owner').value.trim(), $('s_repo').value.trim());
+}));
+$('saveSettings').onclick = () => {
+  readSettings();
+  localStorage.setItem(KEY, JSON.stringify(S));
+  status('settingsStatus', 'ok', 'Saved on this device.');
+  refreshList();
+};
+$('testSettings').onclick = async () => {
+  readSettings();
+  try {
+    const r = await api(`https://api.github.com/repos/${S.owner}/${S.repo}`);
+    if (!r.ok) throw new Error(await errText(r));
+    const j = await r.json();
+    if (!j.permissions?.push) throw new Error('Token can read the repo but cannot write. Give it Contents: Read and write.');
+    status('settingsStatus', 'ok', `Connected to ${j.full_name}. Remember to tap “Save settings”.`);
+  } catch (e) { status('settingsStatus', 'err', e.message); }
+};
+
+// ---------- GitHub API ----------
+function api(url, opts = {}) {
+  return fetch(url, {
+    ...opts,
+    headers: {
+      Authorization: `Bearer ${S.token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+    },
+  });
+}
+const contentsUrl = path => `https://api.github.com/repos/${S.owner}/${S.repo}/contents/${path}`;
+async function errText(r) {
+  let msg = `${r.status} ${r.statusText}`;
+  try { const j = await r.json(); if (j.message) msg += ` – ${j.message}`; } catch {}
+  if (r.status === 401) msg += ' (token is wrong or expired)';
+  if (r.status === 404) msg += ' (check username/repo, and that the token has access to this repo)';
+  return msg;
+}
+function b64FromBytes(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+const b64FromText = t => b64FromBytes(new TextEncoder().encode(t));
+const textFromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+async function getData() {
+  const r = await api(contentsUrl('data/peptides.json') + `?ref=${encodeURIComponent(S.branch)}&t=${Date.now()}`);
+  if (r.status === 404) return { list: [], sha: null };
+  if (!r.ok) throw new Error('Could not read data: ' + await errText(r));
+  const j = await r.json();
+  const text = textFromB64(j.content || '');
+  return { list: text.trim() ? JSON.parse(text) : [], sha: j.sha };
+}
+async function putFile(path, b64, message, sha) {
+  const r = await api(contentsUrl(path), {
+    method: 'PUT',
+    body: JSON.stringify({ message, content: b64, branch: S.branch, ...(sha ? { sha } : {}) }),
+  });
+  if (!r.ok) { const e = new Error(await errText(r)); e.status = r.status; throw e; }
+  return r.json();
+}
+// Read-modify-write peptides.json, retrying once if someone else changed it meanwhile.
+async function saveData(mutate, message) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { list, sha } = await getData();
+    const next = mutate(list);
+    try {
+      await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
+      return next;
+    } catch (e) { if (e.status !== 409 && e.status !== 422 || attempt) throw e; }
+  }
+}
+
+// ---------- files ----------
+// Shrinks photos to max 1600px JPEG so the repo and pages stay fast.
+function resizeImage(file, max = 1600, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('Could not process image')), 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`Could not read image "${file.name}" (HEIC photos: switch your camera to "Most Compatible" or pick a JPEG)`)); };
+    img.src = url;
+  });
+}
+async function uploadBlob(blob, path, message) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  if (bytes.length > 25 * 1024 * 1024) throw new Error('File is too large (max ~25 MB).');
+  await putFile(path, b64FromBytes(bytes), message);
+  return path;
+}
+function slugify(s) {
+  return s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 40) || 'peptide';
+}
+
+// ---------- form ----------
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!S.token || !S.owner || !S.repo) { status('formStatus', 'err', 'Open “Connection settings” and save them first.'); $('settingsBox').open = true; return; }
+  const btn = $('submitBtn');
+  btn.disabled = true;
+  try {
+    const name = $('f_name').value.trim();
+    const id = editing ? editing.id : `${slugify(name)}-${Date.now().toString(36).slice(-5)}`;
+    const stamp = Date.now().toString(36);
+    const images = editing ? [...(editing.images || [])] : [];
+
+    for (const [i, input] of [[0, 'f_img1'], [1, 'f_img2']]) {
+      const f = $(input).files[0];
+      if (!f) continue;
+      status('formStatus', 'info', `Uploading image ${i + 1}…`);
+      const blob = await resizeImage(f);
+      images[i] = await uploadBlob(blob, `images/${id}-${i + 1}-${stamp}.jpg`, `Image ${i + 1} for ${name}`);
+    }
+
+    let reportUrl = $('f_report').value.trim();
+    const rf = $('f_reportFile').files[0];
+    if (editing && !reportUrl && !rf) reportUrl = editing.reportUrl || '';  // keep existing report
+    if (rf) {
+      status('formStatus', 'info', 'Uploading report…');
+      const ext = (rf.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '');
+      reportUrl = await uploadBlob(rf, `reports/${id}-${stamp}.${ext}`, `Report for ${name}`);
+    }
+
+    const entry = {
+      id, name,
+      code: editing?.code || newCode(current),
+      seller: $('f_seller').value.trim(),
+      sellerLink: $('f_sellerLink').value.trim(),
+      batch: $('f_batch').value.trim(),
+      mass: $('f_mass').value.trim(),
+      purity: $('f_purity').value.trim(),
+      reportUrl,
+      images: images.filter(Boolean),
+      created: editing?.created || new Date().toISOString(),
+      ...(editing ? { updated: new Date().toISOString() } : {}),
+    };
+
+    status('formStatus', 'info', 'Saving page…');
+    current = await saveData(list => {
+      const i = list.findIndex(p => p.id === id);
+      if (i >= 0) list[i] = entry; else list.push(entry);
+      return list;
+    }, `${editing ? 'Update' : 'Add'} ${name}`);
+
+    status('formStatus', 'ok', `Saved! The page goes live in about 1 minute. Your QR code is below.`);
+    showQR(entry);
+    resetForm();
+    renderRows();
+  } catch (err) {
+    status('formStatus', 'err', 'Error: ' + err.message);
+  } finally { btn.disabled = false; }
+});
+
+function resetForm() {
+  editing = null;
+  $('form').reset();
+  $('f_id').value = '';
+  $('formTitle').textContent = 'Add a peptide';
+  $('submitBtn').textContent = 'Save peptide page';
+  $('cancelEdit').style.display = 'none';
+  $('editHint').style.display = 'none';
+}
+$('cancelEdit').onclick = () => { resetForm(); $('formStatus').className = 'status'; };
+
+function startEdit(id) {
+  const p = current.find(x => x.id === id);
+  if (!p) return;
+  editing = p;
+  $('f_name').value = p.name || '';
+  $('f_seller').value = p.seller || '';
+  $('f_sellerLink').value = p.sellerLink || '';
+  $('f_batch').value = p.batch || '';
+  $('f_mass').value = p.mass || '';
+  $('f_purity').value = p.purity || '';
+  $('f_report').value = p.reportUrl && /^https?:/.test(p.reportUrl) ? p.reportUrl : '';
+  $('f_report').placeholder = 'https://…';
+  $('formTitle').textContent = `Edit: ${p.name}`;
+  $('submitBtn').textContent = 'Save changes';
+  $('cancelEdit').style.display = '';
+  $('editHint').style.display = '';
+  // Keep an uploaded report if the link box is left blank.
+  if (p.reportUrl && !/^https?:/.test(p.reportUrl)) $('f_report').placeholder = `Current: uploaded file (${p.reportUrl})`;
+  $('formTitle').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function del(id) {
+  const p = current.find(x => x.id === id);
+  if (!p || !confirm(`Delete “${p.name}”? Its QR code will stop working.`)) return;
+  try {
+    current = await saveData(list => list.filter(x => x.id !== id), `Delete ${p.name}`);
+    renderRows();
+  } catch (e) { alert('Error: ' + e.message); }
+}
+
+// ---------- QR ----------
+// Short link: https://you.github.io/repo/?k3x9  (index.html forwards it to the full page).
+function siteBase() { return S.base || guessBase(S.owner, S.repo); }
+function pageUrl(p) {
+  return p.code ? `${siteBase()}?${p.code}` : `${siteBase()}peptide.html?id=${encodeURIComponent(p.id)}`;
+}
+// 4 lowercase letters/digits, skipping look-alikes (0/o, 1/l/i). ~700k combinations.
+const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
+function newCode(list) {
+  const used = new Set(list.map(p => p.code).filter(Boolean));
+  let c;
+  do { c = Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join(''); }
+  while (used.has(c));
+  return c;
+}
+function showQR(p) {
+  const url = pageUrl(p);
+  const qr = makeQR(url);
+  const n = qr.getModuleCount();
+  $('qrImg').src = qr.createDataURL(8, 2);
+  $('qrName').textContent = p.name + (p.seller ? ` · ${p.seller}` : '');
+  $('qrUrl').textContent = url;
+  const ok = n <= 25;
+  $('qrInfo').innerHTML = `${n}×${n} squares · ${url.length} characters ` + (ok
+    ? '<span class="pill">vial-friendly</span>'
+    : `<span class="pill low">bigger than ideal</span><br>A shorter username or repo name gives a simpler code (25×25 fits links up to 32 characters).`);
+  if (!p.code) $('qrInfo').innerHTML += '<br>This older entry uses a long link. Tap Edit → Save once to give it a short code.';
+  $('qrCard').style.display = '';
+
+  const vial = vialLabelCanvas(p, qr);
+  $('qrVial').href = vial.toDataURL('image/png');
+  $('qrVial').download = `${p.code || p.id}-vial.png`;
+  const full = fullLabelCanvas(p, qr);
+  $('qrDownload').href = full.toDataURL('image/png');
+  $('qrDownload').download = `${p.code || p.id}-label.png`;
+  $('qrCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ---------- list ----------
+// Start a new entry for the same peptide (new seller/batch), keeping the name and mass.
+function addSellerFor(id) {
+  const p = current.find(x => x.id === id);
+  if (!p) return;
+  resetForm();
+  $('f_name').value = p.name || '';
+  $('f_mass').value = p.mass || '';
+  $('formTitle').textContent = `Add another source for ${p.name}`;
+  $('f_seller').focus();
+  $('formTitle').scrollIntoView({ behavior: 'smooth' });
+}
+function renderRows() {
+  $('nameList').innerHTML = [...new Map(current.map(p => [nameKey(p.name), p.name])).values()]
+    .map(n => `<option value="${esc(n)}">`).join('');
+  const rows = $('rows');
+  if (!current.length) { rows.innerHTML = '<tr><td class="muted">No peptides yet.</td></tr>'; return; }
+  rows.innerHTML = [...current].sort((a, b) => (b.created || '').localeCompare(a.created || '')).map(p => `
+    <tr>
+      <td><a href="peptide.html?id=${encodeURIComponent(p.id)}"><b>${esc(p.name)}</b></a><br>
+        <span class="muted">${esc(p.seller)}${p.batch ? ' · Batch ' + esc(p.batch) : ''}${p.mass ? ' · ' + esc(p.mass) : ''}${p.purity ? ' · ' + esc(p.purity) + '%' : ''}</span></td>
+      <td class="actions">
+        <button class="btn small secondary" data-qr="${esc(p.id)}">QR</button>
+        <button class="btn small secondary" data-copy="${esc(p.id)}" title="New entry for the same peptide">+ Seller</button>
+        <button class="btn small secondary" data-edit="${esc(p.id)}">Edit</button>
+        <button class="btn small danger" data-del="${esc(p.id)}">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.qr) showQR(current.find(p => p.id === b.dataset.qr));
+  if (b.dataset.edit) startEdit(b.dataset.edit);
+  if (b.dataset.del) del(b.dataset.del);
+  if (b.dataset.copy) addSellerFor(b.dataset.copy);
+});
+async function refreshList() {
+  try {
+    // Read straight from GitHub when connected (always fresh); otherwise from the published site.
+    current = S.token ? (await getData()).list : await loadPeptides();
+  } catch (e) { current = await loadPeptides(); }
+  renderRows();
+}
+
+function status(id, kind, msg) { const el = $(id); el.className = `status show ${kind}`; el.textContent = msg; }
+
+fillSettings();
+refreshList();
