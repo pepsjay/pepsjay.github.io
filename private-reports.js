@@ -39,5 +39,6 @@ const PJReports=(()=>{
      w.location.replace(u.href);
    }catch(e){w.close();throw e}
  }
- return {member,get,sign,admin,signInHref,open,hasSession:()=>!!session()?.access_token};
+ async function seller(id){await member();const rows=await request('/rest/v1/pj_seller_details?select=seller_website,seller_contact&peptide_id=eq.'+encodeURIComponent(id));return rows[0]||{seller_website:'',seller_contact:''}}
+ return {member,get,sign,admin,seller,signInHref,open,hasSession:()=>!!session()?.access_token};
 })();

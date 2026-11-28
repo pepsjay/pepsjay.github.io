@@ -76,7 +76,7 @@
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
         <dl class="facts">
           <dt>Manufacturer / seller</dt><dd>${esc(p.seller) || '—'}</dd>
-          <dt>Seller Website</dt><dd class="seller-link-field">${sellerLinks(p.sellerWebsite??(isWebLink(p.sellerLink)?p.sellerLink:""))}</dd><dt>Seller Contact</dt><dd class="seller-link-field">${sellerLinks(p.sellerContact??(isWebLink(p.sellerLink)?"":p.sellerLink))}</dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
+          <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
           <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
@@ -89,10 +89,20 @@
         ).join('')}</div>` : ''}
         <div id="privateReportStatus" role="status"></div>`;
       showPrivateReports(p);
+      showPrivateSeller(p);
       showQR(p);
       showOthers(p, all);
     });
 
+    async function showPrivateSeller(p) {
+      const website=document.getElementById('privateSellerWebsite'),contact=document.getElementById('privateSellerContact');
+      if(!website||!contact)return;
+      const lock=()=>{for(const el of [website,contact])el.innerHTML='<a class="seller-link" href="'+esc(PJReports.signInHref())+'">🔒 Sign in to view</a>';};
+      lock();
+      try{const details=await PJReports.seller(p.id);if(!PJReports.hasSession())return;website.innerHTML=sellerLinks(details.seller_website);contact.innerHTML=sellerLinks(details.seller_contact);}catch{lock()}
+    }
+    window.addEventListener('pagehide',()=>{for(const id of ['privateSellerWebsite','privateSellerContact']){const el=document.getElementById(id);if(el)el.textContent='🔒 Sign in to view';}});
+    window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
     async function showPrivateReports(p) {
       const area=document.getElementById('privateReportArea');if(!area)return;
       const status=document.getElementById('privateReportStatus');

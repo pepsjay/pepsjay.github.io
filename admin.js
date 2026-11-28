@@ -107,7 +107,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k))delete n[k];return n;});
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -195,14 +195,12 @@ $('form').addEventListener('submit', async e => {
 
     const privateRows=[1,2,3].map(n=>{const s=n===1?'':String(n);return {report_number:n,online_url:reportFields['reportUrl'+s]||'',storage_path:reportFields['reportFile'+s]||''}});
     await PJReports.admin(S.token,{peptide_id:id,reports:privateRows});
+    await PJReports.admin(S.token,{action:'seller',peptide_id:id,seller_website:$('f_sellerWebsite').value.trim(),seller_contact:$('f_sellerLink').value.trim()});
     const entry = {
       ...(editing || {}),
       id, name,
       code: editing?.code || newCode(current),
       seller: $('f_seller').value.trim(),
-      sellerLink: $('f_sellerLink').value.trim() || $('f_sellerWebsite').value.trim(),
-      sellerWebsite: $('f_sellerWebsite').value.trim(),
-      sellerContact: $('f_sellerLink').value.trim(),
       sellerPlatforms: chosenPlatforms(),
       endotoxin: $('f_endotoxin').value.trim(),
       batch: $('f_batch').value.trim(),
@@ -253,7 +251,7 @@ async function startEdit(id) {
   const source = current.find(x => x.id === id);
   if (!source) return;
   let p={...source};
-  try{for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
+  try{const seller=await PJReports.seller(id);p.sellerWebsite=seller.seller_website;p.sellerContact=seller.seller_contact;for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
   editing = p;
   $('f_name').value = p.name || '';
   $('f_seller').value = p.seller || '';

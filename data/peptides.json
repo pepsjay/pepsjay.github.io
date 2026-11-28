@@ -4,7 +4,6 @@
     "name": "TB4 10mg",
     "code": "j9wa",
     "seller": "PGB/XCE",
-    "sellerLink": "https://pgbsciences.com/",
     "batch": "PGB0013-GG2BT",
     "capColor": "#0f766e",
     "mass": "11mg",
@@ -15,8 +14,6 @@
     ],
     "created": "2026-11-27T21:53:13.352Z",
     "updated": "2026-11-27T22:08:36.193Z",
-    "sellerWebsite": "https://pgbsciences.com/",
-    "sellerContact": "",
     "sellerPlatforms": [],
     "endotoxin": "",
     "collarColor": "",
@@ -43,9 +40,6 @@
     "name": "Tirzepatide 60mg (T60)",
     "code": "pkm5",
     "seller": "Aavant",
-    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
-    "sellerWebsite": "https://aavant.net/",
-    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -84,9 +78,6 @@
     "name": "Tesamorelin 10mg",
     "code": "abmt",
     "seller": "Aavant",
-    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
-    "sellerWebsite": "https://aavant.net/",
-    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -125,9 +116,6 @@
     "name": "Retatrutide 40mg (R40)",
     "code": "jn2t",
     "seller": "Aavant",
-    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
-    "sellerWebsite": "https://aavant.net/",
-    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -166,9 +154,6 @@
     "name": "KLOW 80mg",
     "code": "yj6r",
     "seller": "Aavant",
-    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
-    "sellerWebsite": "https://aavant.net/",
-    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -207,9 +192,6 @@
     "name": "BPC—157 10mg",
     "code": "qdr6",
     "seller": "Aavant",
-    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
-    "sellerWebsite": "https://aavant.net/B10/",
-    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
     "sellerPlatforms": [
       "Telegram"
     ],
