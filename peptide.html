@@ -8,10 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-  <header>
-    <a href="./">Pepper Jay Research</a>
-    <nav><a href="./">All peptides</a></nav>
-  </header>
+  <header class="pj-header"><a class="pj-brand" href="./"><img id="brandShield" alt="" width="72" height="80"><span>PEPPER JAY<small>RESEARCH</small></span></a><nav><details class="pj-nav"><summary>Inventory ▾</summary><div><a href="./">Inventory</a><a href="admin.html">Manage / Edit</a></div></details><details class="pj-nav"><summary>Calculator ▾</summary><div><a href="./#dose">Peptide Dose</a><a href="./#converter">Unit Converter</a></div></details></nav></header>
   <main>
     <div class="card" id="out"><p class="muted">Loading…</p></div>
     <div class="card qr-box" id="qrSec" style="display:none;margin-top:16px">
@@ -26,7 +23,7 @@
     <div class="card" id="others" style="display:none;margin-top:16px"></div>
   </main>
   <script src="pepper-brand.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js"></script><script>document.getElementById("brandShield").src=pepperShield;</script>
   <script>
     const id = new URLSearchParams(location.search).get('id');
     const out = document.getElementById('out');
@@ -42,20 +39,20 @@
       const link = safeUrl(reportLinkOf(p)), file = safeUrl(reportFileOf(p));
       const imgs = (p.images || []).map(safeUrl).filter(Boolean);
       out.innerHTML = `
-        <h1>${esc(p.name)}</h1>
+        <div class="detail-head"><div class="detail-vial">${vialSvg(p)}</div><div><div class="eyebrow">Peptide record</div><h1>${esc(p.name)}</h1><p class="muted">${esc(p.seller)}</p><div class="detail-stats">${[["Batch No.",p.batch],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"],["Endotoxin",p.endotoxin]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b>${esc(v||"—")}</b></div>`).join("")}</div></div></div>
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
         <dl class="facts">
           <dt>Manufacturer / seller</dt><dd>${esc(p.seller) || '—'}</dd>
-          <dt>Seller contact</dt><dd style="word-break:break-word">${contactHtml(p.sellerLink)}</dd>
+          <dt>Seller Website</dt><dd>${esc(p.sellerWebsite??(isWebLink(p.sellerLink)?p.sellerLink:""))||"—"}</dd><dt>Seller Contact</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.sellerContact??(isWebLink(p.sellerLink)?"":p.sellerLink))||"—"}</dd><dt>Contact platforms</dt><dd>${esc(Array.isArray(p.sellerPlatforms)?p.sellerPlatforms.join(" · "):"")||"—"}</dd>
           <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
-          <dt>Testing report</dt><dd>${[
+          <dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Testing Report 1</dt><dd>${[
             file ? `<a class="btn small" href="#report">View report</a>` : '',
             link ? `<a class="btn small secondary" href="${esc(link)}" target="_blank" rel="noopener">Online report</a>` : '',
           ].filter(Boolean).join(' ') || '—'}</dd>
-          <dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
+          ${[2,3].map(n=>{const url=isWebLink(p["reportUrl"+n])?safeUrl(p["reportUrl"+n]):"";return `<dt>Testing Report ${n}</dt><dd>${url?`<a class="btn small secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View report ${n}</a>`:"—"}</dd>`}).join("")}<dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
           <dt>Added</dt><dd>${fmtDate(p.created)}${p.updated ? ' · updated ' + fmtDate(p.updated) : ''}</dd>
         </dl>
         ${imgs.length ? `<div class="photos">${imgs.map(src =>

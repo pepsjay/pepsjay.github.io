@@ -1,7 +1,7 @@
 // Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
 const $ = id => document.getElementById(id);
-const KEY = 'peptideTrackerSettings';
-let S = JSON.parse(localStorage.getItem(KEY) || '{}');
+const KEY = 'pepperFormPreviewSettings';
+let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
 let current = [];        // peptide list as last loaded from GitHub
 let editing = null;      // entry being edited, or null
 
@@ -22,7 +22,7 @@ function fillSettings() {
   const onPages = !!m;
   $('s_owner').value = S.owner || guessOwner || 'pepsjay';
   $('s_repo').value = S.repo || guessRepo || 'pepsjay.github.io';
-  $('s_branch').value = S.branch || 'main';
+  $('s_branch').value = 'pepper-form-preview'; $('s_branch').readOnly = true;
   $('s_base').value = S.base || (onPages ? guessBase($('s_owner').value, $('s_repo').value) : location.origin + '/');
   $('s_token').value = S.token || '';
   if (!S.token) $('settingsBox').open = true;
@@ -31,7 +31,7 @@ function readSettings() {
   S = {
     owner: $('s_owner').value.trim(),
     repo: $('s_repo').value.trim(),
-    branch: $('s_branch').value.trim() || 'main',
+    branch: 'pepper-form-preview',
     token: $('s_token').value.trim(),
     base: $('s_base').value.trim(),
   };
@@ -44,7 +44,7 @@ function readSettings() {
 }));
 $('saveSettings').onclick = () => {
   readSettings();
-  localStorage.setItem(KEY, JSON.stringify(S));
+  sessionStorage.setItem(KEY, JSON.stringify(S));
   status('settingsStatus', 'ok', 'Saved on this device.');
   refreshList();
 };
@@ -144,6 +144,13 @@ function slugify(s) {
   return s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 40) || 'peptide';
 }
 
+// ---------- platform metadata ----------
+const platformButtons = [...document.querySelectorAll('#platforms button')];
+function setPlatforms(values=[]){for(const b of platformButtons){const on=values.includes(b.dataset.platform);b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)}}
+for(const b of platformButtons)b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)};
+const chosenPlatforms=()=>platformButtons.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.platform);
+function websiteOf(p){return p.sellerWebsite??(isWebLink(p.sellerLink)?p.sellerLink:'')}
+function sellerNotesOf(p){return p.sellerContact??(isWebLink(p.sellerLink)?'':p.sellerLink||'')}
 // ---------- form ----------
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -177,10 +184,17 @@ $('form').addEventListener('submit', async e => {
     }
 
     const entry = {
+      ...(editing || {}),
       id, name,
       code: editing?.code || newCode(current),
       seller: $('f_seller').value.trim(),
-      sellerLink: $('f_sellerLink').value.trim(),
+      sellerLink: $('f_sellerLink').value.trim() || $('f_sellerWebsite').value.trim(),
+      sellerWebsite: $('f_sellerWebsite').value.trim(),
+      sellerContact: $('f_sellerLink').value.trim(),
+      sellerPlatforms: chosenPlatforms(),
+      endotoxin: $('f_endotoxin').value.trim(),
+      reportUrl2: $('f_report2').value.trim(),
+      reportUrl3: $('f_report3').value.trim(),
       batch: $('f_batch').value.trim(),
       capColor: $('f_cap').value,
       mass: $('f_mass').value.trim(),
@@ -197,7 +211,7 @@ $('form').addEventListener('submit', async e => {
     status('formStatus', 'info', 'Saving page…');
     current = await saveData(list => {
       const i = list.findIndex(p => p.id === id);
-      if (i >= 0) list[i] = entry; else list.push(entry);
+      if (i >= 0) list[i] = {...list[i], ...entry}; else list.push(entry);
       return list;
     }, `${editing ? 'Update' : 'Add'} ${name}`);
 
@@ -212,7 +226,7 @@ $('form').addEventListener('submit', async e => {
 
 function resetForm() {
   editing = null;
-  $('form').reset();
+  $('form').reset(); setPlatforms();
   $('f_id').value = '';
   $('f_vials').value = '10';
   updatePerVial();
@@ -231,7 +245,7 @@ function startEdit(id) {
   editing = p;
   $('f_name').value = p.name || '';
   $('f_seller').value = p.seller || '';
-  $('f_sellerLink').value = p.sellerLink || '';
+  $('f_sellerLink').value = sellerNotesOf(p); $('f_sellerWebsite').value = websiteOf(p); setPlatforms(Array.isArray(p.sellerPlatforms)?p.sellerPlatforms:[]); $('f_endotoxin').value = p.endotoxin || ''; $('f_report2').value=p.reportUrl2||''; $('f_report3').value=p.reportUrl3||'';
   $('f_batch').value = p.batch || '';
   setCap(p.capColor || DEFAULT_CAP);
   $('f_mass').value = p.mass || '';
