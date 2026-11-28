@@ -26,7 +26,7 @@
  }
  async function play(ticket){
    start.hidden=true;
-   try{if(!sourceUrl)await getMedia();if(ticket!==sequence||home.hidden){start.hidden=false;return}video.defaultMuted=true;video.muted=true;await video.play();if(ticket!==sequence||home.hidden){video.pause();start.hidden=false;return}say('')}
+   try{if(!sourceUrl)await getMedia();if(ticket!==sequence||home.hidden){start.hidden=false;return}await video.play();if(ticket!==sequence||home.hidden){video.pause();start.hidden=false;return}say('')}
    catch{if(ticket===sequence){start.hidden=false;if(sourceUrl)say('Select Play to start the film.');}}
  }
  function expand(){
@@ -52,7 +52,7 @@
  video.addEventListener('volumechange',()=>{sound.textContent=video.muted?'Sound on':'Sound off'});
  video.addEventListener('ended',()=>{if(open)dock();start.hidden=false;start.textContent='▶ Replay launch film'});
  video.addEventListener('play',()=>{start.hidden=true;say('')});
- video.addEventListener('error',()=>{if(sourceUrl){if(sourceUrl.startsWith('blob:'))URL.revokeObjectURL(sourceUrl);else nativeFailed=true;sourceUrl='';sourcePromise=null;if(autoWanted&&open){play(++sequence);return;}}say('Video playback unavailable. Select Play to retry.');start.hidden=false;});
+ video.addEventListener('error',()=>{if(sourceUrl){const wasNative=!sourceUrl.startsWith('blob:');if(!wasNative)URL.revokeObjectURL(sourceUrl);else nativeFailed=true;sourceUrl='';sourcePromise=null;if(wasNative&&autoWanted&&open){play(++sequence);return;}}say('Video playback unavailable. Select Play to retry.');start.hidden=false;});
  start.onclick=()=>{if(video.ended&&sourceUrl)video.currentTime=0;play(++sequence)};
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.preventDefault();dock()}else if(open&&e.key==='Tab'&&!stage.contains(document.activeElement)){e.preventDefault();close.focus()}});
  function route(name,autoplay=false){
