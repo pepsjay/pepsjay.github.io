@@ -106,5 +106,35 @@
       "images/retatrutide-40mg-r40-m8izr-1-mx0m8izs.jpg"
     ],
     "created": "2026-11-28T16:19:41.702Z"
+  },
+  {
+    "id": "klow-80mg-mrk6v",
+    "name": "KLOW 80mg",
+    "code": "yj6r",
+    "seller": "Aavant",
+    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerWebsite": "https://aavant.net/",
+    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "2.5 EU/Vial",
+    "batch": "967301-000001",
+    "capColor": "#1f2328",
+    "collarColor": "#b82032",
+    "mass": "Klow 82mg (KPV 10.79 mg, BPC-157\t12.13 mg, TB-500 (TB4) 10.59 mg)",
+    "purity": "",
+    "pricePaid": "185.00",
+    "vialCount": "10",
+    "reportUrl": "https://verify.janoshik.com/tests/241617_SG62HHPW8SJH",
+    "reportFile": "reports/klow-80mg-mrk6v-report1-mx0mrk6v.png",
+    "reportUrl2": "https://verify.janoshik.com/tests/241371_SF8WZ8IJ6Y4J",
+    "reportFile2": "reports/klow-80mg-mrk6v-report2-mx0mrk6v.png",
+    "reportUrl3": "",
+    "reportFile3": "",
+    "images": [
+      "images/klow-80mg-mrk6v-1-mx0mrk6v.jpg"
+    ],
+    "created": "2026-11-28T16:34:29.528Z"
   }
 ]
