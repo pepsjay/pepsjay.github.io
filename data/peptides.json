@@ -76,5 +76,35 @@
       "images/tesamorelin-10mg-m1ada-1-mx0m1adb.jpg"
     ],
     "created": "2026-11-28T16:14:05.253Z"
+  },
+  {
+    "id": "retatrutide-40mg-r40-m8izr",
+    "name": "Retatrutide 40mg (R40)",
+    "code": "jn2t",
+    "seller": "Aavant",
+    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerWebsite": "https://aavant.net/",
+    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "2.8 EU/Vial",
+    "batch": "967287-000007",
+    "capColor": "#a4d233",
+    "collarColor": "",
+    "mass": "46",
+    "purity": "99.8",
+    "pricePaid": "190.00",
+    "vialCount": "10",
+    "reportUrl": "https://verify.janoshik.com/tests/241608_4BLZ73IR7SLZ",
+    "reportFile": "reports/retatrutide-40mg-r40-m8izr-report1-mx0m8izs.png",
+    "reportUrl2": "https://verify.janoshik.com/tests/241362_R2IUUXICQ5HA",
+    "reportFile2": "reports/retatrutide-40mg-r40-m8izr-report2-mx0m8izs.png",
+    "reportUrl3": "",
+    "reportFile3": "",
+    "images": [
+      "images/retatrutide-40mg-r40-m8izr-1-mx0m8izs.jpg"
+    ],
+    "created": "2026-11-28T16:19:41.702Z"
   }
 ]
