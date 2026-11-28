@@ -3,18 +3,20 @@
  'use strict';
  const $=id=>document.getElementById(id), frame=$('launchFrame'),stage=$('launchStage'),video=$('launchVideo'),close=$('closeLaunch'),sound=$('soundLaunch'),start=$('startLaunch'),status=$('launchStatus'),replay=$('replayLaunch'),home=$('home');
  const total=4654287,partSize=307200,count=16;
- let launched=false,sourcePromise=null,sourceUrl='',open=false,autoWanted=false,sequence=0,priorOverflow='',priorFocus=null,previousInert=[];
+ let nativeFailed=false,launched=false,sourcePromise=null,sourceUrl='',open=false,autoWanted=false,sequence=0,priorOverflow='',priorFocus=null,previousInert=[];
  const reduce=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function say(message){status.textContent=message;status.hidden=!message}
  function setInert(on){
    if(on){previousInert=[document.querySelector('header'),document.querySelector('footer'),document.querySelector('.launch-caption'),document.querySelector('.recent-section')].filter(Boolean).map(el=>[el,el.inert]);for(const [el] of previousInert)el.inert=true}
    else{for(const [el,old] of previousInert)el.inert=old;previousInert=[]}
  }
+ const nativeReady=(async()=>{if(!navigator.serviceWorker)return false;try{await navigator.serviceWorker.register('launch-media-sw.js');if(navigator.serviceWorker.controller)return true;return await new Promise(resolve=>{const done=()=>resolve(!!navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',done,{once:true});setTimeout(done,2500)})}catch{return false}})();
  async function getMedia(){
    if(sourceUrl)return sourceUrl;
    if(sourcePromise)return sourcePromise;
    sourcePromise=(async()=>{
      say('Loading launch film…');
+     if(!nativeFailed&&await nativeReady){sourceUrl='media/launch-v2/stream.mp4';video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=autoWanted;video.src=sourceUrl;video.load();return sourceUrl;}
      const parts=new Array(count);let next=0;
      await Promise.all(Array.from({length:4},async()=>{while(next<count){const i=next++,path='media/launch-v2/part-'+String(i).padStart(2,'0')+'.bin';const response=await fetch(path,{cache:'force-cache'});if(!response.ok)throw Error('Video unavailable');const bytes=await response.arrayBuffer();if(bytes.byteLength!==Math.min(partSize,total-i*partSize))throw Error('Incomplete video');parts[i]=bytes;}}));
      const media=new Blob(parts,{type:'video/mp4'});if(media.size!==total)throw Error('Incomplete video');
@@ -24,7 +26,7 @@
  }
  async function play(ticket){
    start.hidden=true;
-   try{if(!sourceUrl)await getMedia();if(ticket!==sequence||home.hidden){start.hidden=false;return}await video.play();if(ticket!==sequence||home.hidden){video.pause();start.hidden=false;return}say('')}
+   try{if(!sourceUrl)await getMedia();if(ticket!==sequence||home.hidden){start.hidden=false;return}video.defaultMuted=true;video.muted=true;await video.play();if(ticket!==sequence||home.hidden){video.pause();start.hidden=false;return}say('')}
    catch{if(ticket===sequence){start.hidden=false;if(sourceUrl)say('Select Play to start the film.');}}
  }
  function expand(){
@@ -50,7 +52,7 @@
  video.addEventListener('volumechange',()=>{sound.textContent=video.muted?'Sound on':'Sound off'});
  video.addEventListener('ended',()=>{if(open)dock();start.hidden=false;start.textContent='▶ Replay launch film'});
  video.addEventListener('play',()=>{start.hidden=true;say('')});
- video.addEventListener('error',()=>{if(sourceUrl){URL.revokeObjectURL(sourceUrl);sourceUrl='';sourcePromise=null;}say('Video playback unavailable. Select Play to retry.');start.hidden=false;});
+ video.addEventListener('error',()=>{if(sourceUrl){if(sourceUrl.startsWith('blob:'))URL.revokeObjectURL(sourceUrl);else nativeFailed=true;sourceUrl='';sourcePromise=null;if(autoWanted&&open){play(++sequence);return;}}say('Video playback unavailable. Select Play to retry.');start.hidden=false;});
  start.onclick=()=>{if(video.ended&&sourceUrl)video.currentTime=0;play(++sequence)};
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.preventDefault();dock()}else if(open&&e.key==='Tab'&&!stage.contains(document.activeElement)){e.preventDefault();close.focus()}});
  function route(name,autoplay=false){
