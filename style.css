@@ -81,3 +81,6 @@ h2.group .muted { font-weight: 400; }
 
 /* Photographic vial: preserve original image proportions in every view. */
 .detail-vial svg,.cap-preview svg,.personal-vial svg{width:100%;height:auto;display:block;aspect-ratio:1122/1402}
+
+/* Navigation only: bounded responsive dropdowns and independent Sign-In. */
+.pj-header nav{max-width:100%;flex-wrap:wrap;align-items:center;overflow:visible}.pj-header nav>.pj-nav{flex:none}.pj-header .pj-nav>div{left:0;right:auto;width:220px;min-width:0;max-width:calc(100vw - 16px);z-index:50}.pj-header nav>.pj-sign-in{margin:0;opacity:1;font-size:16px;white-space:nowrap;flex:none}.pj-header nav>.pj-sign-in[aria-current=page]{text-decoration:underline;text-underline-offset:7px}@media(max-width:720px){.pj-header nav{gap:clamp(12px,5vw,22px)}.pj-header nav>.pj-nav>summary,.pj-header nav>.pj-sign-in{min-height:44px;display:flex;align-items:center;font-size:14px}}
