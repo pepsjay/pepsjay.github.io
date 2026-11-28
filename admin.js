@@ -204,6 +204,7 @@ $('form').addEventListener('submit', async e => {
       endotoxin: $('f_endotoxin').value.trim(),
       batch: $('f_batch').value.trim(),
       capColor: $('f_cap').value,
+      collarColor: $('f_collar').value || '',
       mass: $('f_mass').value.trim(),
       purity: $('f_purity').value.trim(),
       pricePaid: $('f_price').value.trim(),
@@ -237,7 +238,7 @@ function resetForm() {
   $('f_vials').value = '10';
   updatePerVial();
   for(const s of ['', '2', '3']) $('curFile'+s).innerHTML = '';
-  setCap(DEFAULT_CAP);
+  setCollar(''); closeCollar(); setCap(DEFAULT_CAP);
   $('formTitle').textContent = 'Add a peptide';
   $('submitBtn').textContent = 'Save peptide page';
   $('cancelEdit').style.display = 'none';
@@ -253,7 +254,7 @@ function startEdit(id) {
   $('f_seller').value = p.seller || '';
   $('f_sellerLink').value = sellerNotesOf(p); $('f_sellerWebsite').value = websiteOf(p); setPlatforms(Array.isArray(p.sellerPlatforms)?p.sellerPlatforms:[]); $('f_endotoxin').value = p.endotoxin || ''; $('f_report2').value=p.reportUrl2||''; $('f_report3').value=p.reportUrl3||'';
   $('f_batch').value = p.batch || '';
-  setCap(p.capColor || DEFAULT_CAP);
+  setCollar(p.collarColor || ''); setCap(p.capColor || DEFAULT_CAP);
   $('f_mass').value = p.mass || '';
   $('f_purity').value = p.purity || '';
   $('f_price').value = p.pricePaid || '';
@@ -327,7 +328,7 @@ function addSellerFor(id) {
   resetForm();
   $('f_name').value = p.name || '';
   $('f_mass').value = p.mass || '';
-  setCap(p.capColor || DEFAULT_CAP);
+  setCollar(p.collarColor || ''); setCap(p.capColor || DEFAULT_CAP);
   $('formTitle').textContent = `Add another source for ${p.name}`;
   $('f_seller').focus();
   $('formTitle').scrollIntoView({ behavior: 'smooth' });
@@ -380,9 +381,9 @@ function setCap(hex) {
   $('f_cap').value = hex;
   const named = CAP_COLORS.find(([, h]) => h.toLowerCase() === hex.toLowerCase());
   $('capName').textContent = named ? `(${named[0]})` : `(custom ${hex})`;
-  document.querySelectorAll('.swatch').forEach(b => {const on=b.dataset.hex.toLowerCase()===hex.toLowerCase();b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  $('swatches').querySelectorAll('.swatch').forEach(b => {const on=b.dataset.hex.toLowerCase()===hex.toLowerCase();b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   $('capCustom').value = hex;
-  $('capPreview').innerHTML = vialSvg({ name: $('f_name').value || 'Peptide', capColor: hex });
+  renderVialPreview();
 }
 $('swatches').innerHTML = CAP_COLORS.map(([n, h]) =>
   `<button type="button" class="swatch" data-hex="${h}" title="${n}" aria-label="${n}" aria-pressed="false" style="background:${h}"></button>`).join('') +
@@ -390,6 +391,16 @@ $('swatches').innerHTML = CAP_COLORS.map(([n, h]) =>
 $('swatches').addEventListener('click', e => { const b = e.target.closest('.swatch'); if (b) setCap(b.dataset.hex); });
 $('capCustom').addEventListener('input', e => setCap(e.target.value));
 $('f_name').addEventListener('input', () => setCap($('f_cap').value));
+const COLLAR_COLORS=[['Silver',''],['Gold','#d4af37'],['Rose gold','#b76e79'],['Copper','#b87333'],['Bronze','#a87942'],['Gunmetal','#535b65'],['Black','#22252a'],['Titanium','#888b93'],['Red','#b82032'],['Blue','#2458a0'],['Teal','#0f766e'],['Green','#39804b'],['Purple','#7952a2'],['Pink','#d477a2'],...CAP_COLORS.filter(([n,h])=>!['Silver','Gold','Copper','Bronze','Black','Red','Blue','Teal','Green','Purple','Pink'].includes(n))];
+function renderVialPreview(){ $('capPreview').innerHTML=vialSvg({name:$('f_name').value||'Peptide',capColor:$('f_cap').value,collarColor:$('f_collar').value}); }
+function setCollar(hex){hex=/^#[0-9a-f]{6}$/i.test(hex||'')?hex.toLowerCase():'';$('f_collar').value=hex;const named=COLLAR_COLORS.find(([,h])=>h.toLowerCase()===hex);$('collarName').textContent=named?'('+named[0]+')':'(custom '+hex+')';for(const b of $('collarSwatches').querySelectorAll('button')){const on=b.dataset.hex.toLowerCase()===hex;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}if(hex)$('collarCustom').value=hex;renderVialPreview()}
+function closeCollar(){$('collarOptions').hidden=true;$('collarToggle').setAttribute('aria-expanded','false');$('collarToggle').textContent='Change collar color'}
+$('collarSwatches').innerHTML=COLLAR_COLORS.map(([n,h])=>`<button type="button" class="swatch" data-hex="${h}" title="${n}" aria-label="${n}" aria-pressed="false" style="background:linear-gradient(110deg,#ffffff80,${h||'#a7adb4'} 48%,#ffffff80),${h||'#a7adb4'}"></button>`).join('');
+$('collarSwatches').onclick=e=>{const b=e.target.closest('button[data-hex]');if(b)setCollar(b.dataset.hex)};
+$('collarCustom').oninput=e=>setCollar(e.target.value);
+$('collarReset').onclick=()=>setCollar('');
+$('collarToggle').onclick=()=>{if(!$('collarOptions').hidden){closeCollar();return}$('collarOptions').hidden=false;$('collarToggle').setAttribute('aria-expanded','true');$('collarToggle').textContent='Hide collar colors'};
+setCollar('');
 setCap(DEFAULT_CAP);
 
 fillSettings();
