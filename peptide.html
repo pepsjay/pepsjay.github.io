@@ -9,7 +9,7 @@
 </head>
 <body>
   <header>
-    <a href="./">Peptide Tracker</a>
+    <a href="./">Pepper Jay Research</a>
     <nav><a href="./">All peptides</a></nav>
   </header>
   <main>
@@ -25,6 +25,7 @@
     </div>
     <div class="card" id="others" style="display:none;margin-top:16px"></div>
   </main>
+  <script src="pepper-brand.js"></script>
   <script src="app.js"></script>
   <script>
     const id = new URLSearchParams(location.search).get('id');
@@ -37,7 +38,7 @@
           If you just added it, wait a minute for the site to update, then refresh.</p>`;
         return;
       }
-      document.title = p.name + ' · Peptide Tracker';
+      document.title = p.name + ' · Pepper Jay Research';
       const link = safeUrl(reportLinkOf(p)), file = safeUrl(reportFileOf(p));
       const imgs = (p.images || []).map(safeUrl).filter(Boolean);
       out.innerHTML = `

@@ -58,44 +58,7 @@ function mix(hex, other, t) {          // blend two #rrggbb colors; t = share of
   return '#' + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, '0')).join('');
 }
 // Returns an SVG string. Text is escaped, colors are validated.
-function vialSvg(p) {
-  const cap = hexOk(p.capColor);
-  const bg = mix(cap, '#ffffff', 0.84), shadow = mix(cap, '#000000', 0.25);
-  const ring = mix(cap, '#000000', 0.22), capHi = mix(cap, '#ffffff', 0.35);
-  const capLine = cap.toLowerCase() === '#f4f4f4' ? '#c9ced4' : ring;
-  const name = String(p.name || '').trim();
-  // Fit the name on the label: one line, or two lines split near the middle for long names.
-  let lines = [name];
-  if (name.length > 12) {
-    const breaks = [...name.matchAll(/[\s/]/g)].map(m => m.index);
-    if (breaks.length) {
-      const mid = name.length / 2, i = breaks.reduce((x, y) => Math.abs(y - mid) < Math.abs(x - mid) ? y : x);
-      const cut = name[i] === '/' ? i + 1 : i;
-      lines = [name.slice(0, cut).trim(), name.slice(cut).trim()].filter(Boolean);
-    }
-  }
-  const longest = Math.max(...lines.map(l => l.length), 1);
-  const fs = Math.max(12, Math.min(lines.length > 1 ? 22 : 28, Math.floor(126 / (longest * 0.6))));
-  const lineH = fs * 1.15, y0 = 178 - (lines.length - 1) * lineH / 2;
-  const text = lines.map((l, i) => {
-    const fit = l.length * fs * 0.6 > 126 ? ` textLength="126" lengthAdjust="spacingAndGlyphs"` : '';
-    return `<text x="200" y="${(y0 + i * lineH).toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-      font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="700"
-      font-size="${fs}" fill="#1c2330"${fit}>${esc(l)}</text>`;
-  }).join('');
-  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(name)} vial">
-    <rect width="400" height="300" fill="${bg}"/>
-    <ellipse cx="200" cy="268" rx="92" ry="11" fill="${shadow}" opacity=".28"/>
-    <rect x="128" y="92" width="144" height="178" rx="20" fill="#eef2f6" stroke="#c3cad3" stroke-width="3"/>
-    <rect x="118" y="34" width="164" height="50" rx="9" fill="${cap}" stroke="${capLine}" stroke-width="2"/>
-    <rect x="128" y="40" width="144" height="8" rx="4" fill="${capHi}" opacity=".55"/>
-    <rect x="124" y="80" width="152" height="18" rx="4" fill="${ring}"/>
-    <rect x="140" y="104" width="12" height="154" rx="6" fill="#fff" opacity=".75"/>
-    <rect x="128" y="132" width="144" height="92" fill="#fff" stroke="#d9dee5" stroke-width="1.5"/>
-    <rect x="128" y="132" width="144" height="7" fill="${cap}" opacity=".85"/>
-    ${text}
-  </svg>`;
-}
+function vialSvg(p) { return pepperVial(p); }
 
 // ---------- QR labels (shared by the peptide page and the admin page) ----------
 function makeQR(url) {
