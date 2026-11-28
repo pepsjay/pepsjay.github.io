@@ -18,10 +18,12 @@ function fillSettings() {
   // /repo/admin.html → project site "repo"; /admin.html → user site "<owner>.github.io"
   const segs = location.pathname.split('/').filter(Boolean);
   const guessRepo = m ? (segs.length > 1 ? segs[0] : `${guessOwner}.github.io`) : '';
-  $('s_owner').value = S.owner || guessOwner;
-  $('s_repo').value = S.repo || guessRepo;
+  // On other hosts (e.g. pepsjay.vercel.app) default to this site's repo and use this address for QR codes.
+  const onPages = !!m;
+  $('s_owner').value = S.owner || guessOwner || 'pepsjay';
+  $('s_repo').value = S.repo || guessRepo || 'pepsjay.github.io';
   $('s_branch').value = S.branch || 'main';
-  $('s_base').value = S.base || guessBase($('s_owner').value, $('s_repo').value);
+  $('s_base').value = S.base || (onPages ? guessBase($('s_owner').value, $('s_repo').value) : location.origin + '/');
   $('s_token').value = S.token || '';
   if (!S.token) $('settingsBox').open = true;
 }
