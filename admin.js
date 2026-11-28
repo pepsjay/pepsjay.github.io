@@ -107,7 +107,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['seller','sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -195,12 +195,11 @@ $('form').addEventListener('submit', async e => {
 
     const privateRows=[1,2,3].map(n=>{const s=n===1?'':String(n);return {report_number:n,online_url:reportFields['reportUrl'+s]||'',storage_path:reportFields['reportFile'+s]||''}});
     await PJReports.admin(S.token,{peptide_id:id,reports:privateRows});
-    await PJReports.admin(S.token,{action:'seller',peptide_id:id,seller_website:$('f_sellerWebsite').value.trim(),seller_contact:$('f_sellerLink').value.trim()});
+    await PJReports.admin(S.token,{action:'seller',peptide_id:id,seller_name:$('f_seller').value.trim(),seller_website:$('f_sellerWebsite').value.trim(),seller_contact:$('f_sellerLink').value.trim()});
     const entry = {
       ...(editing || {}),
       id, name,
       code: editing?.code || newCode(current),
-      seller: $('f_seller').value.trim(),
       sellerPlatforms: chosenPlatforms(),
       endotoxin: $('f_endotoxin').value.trim(),
       batch: $('f_batch').value.trim(),
@@ -224,9 +223,9 @@ $('form').addEventListener('submit', async e => {
     }, `${editing ? 'Update' : 'Add'} ${name}`);
 
     status('formStatus', 'ok', `Saved! The page goes live in about 1 minute. Your QR code is below.`);
-    showQR(entry);
+    showQR({...entry,seller:$('f_seller').value.trim()});
     resetForm();
-    renderRows();
+    await refreshList();
   } catch (err) {
     status('formStatus', 'err', 'Error: ' + err.message);
   } finally { btn.disabled = false; }
@@ -251,7 +250,7 @@ async function startEdit(id) {
   const source = current.find(x => x.id === id);
   if (!source) return;
   let p={...source};
-  try{const seller=await PJReports.seller(id);p.sellerWebsite=seller.seller_website;p.sellerContact=seller.seller_contact;for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
+  try{const seller=await PJReports.seller(id);p.seller=seller.seller_name;p.sellerWebsite=seller.seller_website;p.sellerContact=seller.seller_contact;for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
   editing = p;
   $('f_name').value = p.name || '';
   $('f_seller').value = p.seller || '';
@@ -345,7 +344,7 @@ function renderRows() {
   rows.innerHTML = [...current].sort((a, b) => (b.created || '').localeCompare(a.created || '')).map(p => `
     <tr>
       <td><a href="peptide.html?id=${encodeURIComponent(p.id)}"><b>${esc(p.name)}</b></a><br>
-        <span class="muted">${esc(p.seller)}${p.batch ? ' · Batch ' + esc(p.batch) : ''}${p.mass ? ' · ' + esc(p.mass) : ''}${p.purity ? ' · ' + esc(p.purity) + '%' : ''}</span></td>
+        <span class="muted">${p.seller?esc(p.seller):'🔒 Seller private'}${p.batch ? ' · Batch ' + esc(p.batch) : ''}${p.mass ? ' · ' + esc(p.mass) : ''}${p.purity ? ' · ' + esc(p.purity) + '%' : ''}</span></td>
       <td class="actions">
         <button class="btn small secondary" data-qr="${esc(p.id)}">QR</button>
         <button class="btn small secondary" data-copy="${esc(p.id)}" title="New entry for the same peptide">+ Seller</button>
@@ -366,6 +365,7 @@ async function refreshList() {
     // Read straight from GitHub when connected (always fresh); otherwise from the published site.
     current = S.token ? (await getData()).list : await loadPeptides();
   } catch (e) { current = await loadPeptides(); }
+  try{const names=await PJReports.sellerNames();current=current.map(p=>({...p,seller:names[p.id]||''}));}catch{current=current.map(({seller,...p})=>p);}
   renderRows();
 }
 

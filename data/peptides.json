@@ -3,7 +3,6 @@
     "id": "tb4-10mg-iplnj",
     "name": "TB4 10mg",
     "code": "j9wa",
-    "seller": "PGB/XCE",
     "batch": "PGB0013-GG2BT",
     "capColor": "#0f766e",
     "mass": "11mg",
@@ -39,7 +38,6 @@
     "id": "tirzepatide-60mg-t60-lpig8",
     "name": "Tirzepatide 60mg (T60)",
     "code": "pkm5",
-    "seller": "Aavant",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -77,7 +75,6 @@
     "id": "tesamorelin-10mg-m1ada",
     "name": "Tesamorelin 10mg",
     "code": "abmt",
-    "seller": "Aavant",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -115,7 +112,6 @@
     "id": "retatrutide-40mg-r40-m8izr",
     "name": "Retatrutide 40mg (R40)",
     "code": "jn2t",
-    "seller": "Aavant",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -153,7 +149,6 @@
     "id": "klow-80mg-mrk6v",
     "name": "KLOW 80mg",
     "code": "yj6r",
-    "seller": "Aavant",
     "sellerPlatforms": [
       "Telegram"
     ],
@@ -191,7 +186,6 @@
     "id": "bpc157-10mg-rmo75",
     "name": "BPC—157 10mg",
     "code": "qdr6",
-    "seller": "Aavant",
     "sellerPlatforms": [
       "Telegram"
     ],

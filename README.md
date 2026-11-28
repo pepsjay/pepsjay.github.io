@@ -17,4 +17,4 @@ Print the vial label about 12–15 mm wide on the flattest part of a 3 ml vial. 
 
 The master inventory is publicly reachable by direct URL but requests search-engine exclusion. Historical commits and old deployment snapshots may still contain previously published reports. Do not commit confidential documents to this repository.
 
-Seller website and contact details are stored in a separate member-restricted Supabase table. They are no longer included in the public inventory JSON. Seller names and contact platform names remain public. Previously published copies may still be accessible through historical commits or old deployments.
+Seller website and contact details are stored in a separate member-restricted Supabase table. They are no longer included in the public inventory JSON. Manufacturer/seller names are also private; contact platform names remain public. Previously published copies may still be accessible through historical commits or old deployments.
