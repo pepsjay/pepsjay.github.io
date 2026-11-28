@@ -72,12 +72,12 @@
       document.title = p.name + ' · Pepper Jay Research';
       const imgs = (p.images || []).map(safeUrl).filter(Boolean);
       out.innerHTML = `
-        <div class="detail-head"><div class="detail-vial">${vialSvg(p)}</div><div><div class="eyebrow">Peptide record</div><h1>${esc(p.name)}</h1><p class="muted" id="privateSellerHeader">🔒 Sign in to view seller</p><div class="detail-stats">${[["Batch No.",p.batch],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"],["Endotoxin",p.endotoxin]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b>${esc(v||"—")}</b></div>`).join("")}</div></div></div>
+        <div class="detail-head"><div class="detail-vial">${vialSvg(p)}</div><div><div class="eyebrow">Peptide record</div><h1>${esc(p.name)}</h1><p class="muted" id="privateSellerHeader">🔒 Sign in to view seller</p><div class="detail-stats">${[["Batch No.","🔒 Sign in to view"],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"],["Endotoxin",p.endotoxin]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b${k==="Batch No."?' id="privateBatchStat"':""}>${esc(v||"—")}</b></div>`).join("")}</div></div></div>
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
         <dl class="facts">
           <dt>Manufacturer / seller</dt><dd id="privateSellerName">🔒 Sign in to view</dd>
           <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
-          <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
+          <dt>Batch No.</dt><dd id="privateBatchNumber">🔒 Sign in to view</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
@@ -95,13 +95,13 @@
     });
 
     async function showPrivateSeller(p) {
-      const website=document.getElementById('privateSellerWebsite'),contact=document.getElementById('privateSellerContact'),name=document.getElementById('privateSellerName'),header=document.getElementById('privateSellerHeader');
-      if(!website||!contact||!name||!header)return;
-      const lock=()=>{for(const el of [website,contact,name,header])el.innerHTML='<a class="seller-link" href="'+esc(PJReports.signInHref())+'">🔒 Sign in to view</a>';};
+      const website=document.getElementById('privateSellerWebsite'),contact=document.getElementById('privateSellerContact'),name=document.getElementById('privateSellerName'),header=document.getElementById('privateSellerHeader'),batch=document.getElementById('privateBatchNumber'),stat=document.getElementById('privateBatchStat');
+      if(!website||!contact||!name||!header||!batch||!stat)return;
+      const lock=()=>{for(const el of [website,contact,name,header,batch,stat])el.innerHTML='<a class="seller-link" href="'+esc(PJReports.signInHref())+'">🔒 Sign in to view</a>';};
       lock();
-      try{const details=await PJReports.seller(p.id);if(!PJReports.hasSession())return;name.textContent=header.textContent=details.seller_name||'—';showQR({...p,seller:details.seller_name});website.innerHTML=sellerLinks(details.seller_website);contact.innerHTML=sellerLinks(details.seller_contact);}catch{lock()}
+      try{const details=await PJReports.seller(p.id);if(!PJReports.hasSession())return;name.textContent=header.textContent=details.seller_name||'—';batch.textContent=stat.textContent=details.batch_number||'—';showQR({...p,seller:details.seller_name,batch:details.batch_number});website.innerHTML=sellerLinks(details.seller_website);contact.innerHTML=sellerLinks(details.seller_contact);}catch{lock()}
     }
-    window.addEventListener('pagehide',()=>{for(const id of ['privateSellerWebsite','privateSellerContact','privateSellerName','privateSellerHeader']){const el=document.getElementById(id);if(el)el.textContent='🔒 Sign in to view';}});
+    window.addEventListener('pagehide',()=>{for(const id of ['privateSellerWebsite','privateSellerContact','privateSellerName','privateSellerHeader','privateBatchNumber','privateBatchStat']){const el=document.getElementById(id);if(el)el.textContent='🔒 Sign in to view';}});
     window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
     async function showPrivateReports(p) {
       const area=document.getElementById('privateReportArea');if(!area)return;
@@ -146,10 +146,10 @@
       box.innerHTML = `<h2 style="margin-top:0">Other entries for ${esc(p.name)}</h2>
         <table><tbody>${others.map(o => `
           <tr><td><a href="peptide.html?id=${encodeURIComponent(o.id)}"><b data-other-seller="${esc(o.id)}">🔒 Seller private</b></a><br>
-            <span class="muted">${[o.batch ? 'Batch ' + esc(o.batch) : '', esc(o.mass)].filter(Boolean).join(' · ')}</span></td>
+            <span class="muted"><span data-other-batch="${esc(o.id)}">🔒 Batch private</span> · ${esc(o.mass)}</span></td>
           <td style="text-align:right">${purityPill(o.purity)}</td></tr>`).join('')}</tbody></table>`;
       box.style.display = '';
-      try{const names=await PJReports.sellerNames();for(const el of box.querySelectorAll('[data-other-seller]'))el.textContent=names[el.dataset.otherSeller]||'—';}catch{}
+      try{const [names,batches]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers()]);for(const el of box.querySelectorAll('[data-other-seller]'))el.textContent=names[el.dataset.otherSeller]||'—';for(const el of box.querySelectorAll('[data-other-batch]'))el.textContent=batches[el.dataset.otherBatch]?'Batch '+batches[el.dataset.otherBatch]:'—';}catch{}
     }
   </script>
 <script src="navigation.js"></script></body>

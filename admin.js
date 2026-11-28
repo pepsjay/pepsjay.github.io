@@ -107,7 +107,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['seller','sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['batch','seller','sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -195,14 +195,13 @@ $('form').addEventListener('submit', async e => {
 
     const privateRows=[1,2,3].map(n=>{const s=n===1?'':String(n);return {report_number:n,online_url:reportFields['reportUrl'+s]||'',storage_path:reportFields['reportFile'+s]||''}});
     await PJReports.admin(S.token,{peptide_id:id,reports:privateRows});
-    await PJReports.admin(S.token,{action:'seller',peptide_id:id,seller_name:$('f_seller').value.trim(),seller_website:$('f_sellerWebsite').value.trim(),seller_contact:$('f_sellerLink').value.trim()});
+    await PJReports.admin(S.token,{action:'seller',peptide_id:id,seller_name:$('f_seller').value.trim(),batch_number:$('f_batch').value.trim(),seller_website:$('f_sellerWebsite').value.trim(),seller_contact:$('f_sellerLink').value.trim()});
     const entry = {
       ...(editing || {}),
       id, name,
       code: editing?.code || newCode(current),
       sellerPlatforms: chosenPlatforms(),
       endotoxin: $('f_endotoxin').value.trim(),
-      batch: $('f_batch').value.trim(),
       capColor: $('f_cap').value,
       collarColor: $('f_collar').value || '',
       mass: $('f_mass').value.trim(),
@@ -223,7 +222,7 @@ $('form').addEventListener('submit', async e => {
     }, `${editing ? 'Update' : 'Add'} ${name}`);
 
     status('formStatus', 'ok', `Saved! The page goes live in about 1 minute. Your QR code is below.`);
-    showQR({...entry,seller:$('f_seller').value.trim()});
+    showQR({...entry,seller:$('f_seller').value.trim(),batch:$('f_batch').value.trim()});
     resetForm();
     await refreshList();
   } catch (err) {
@@ -250,7 +249,7 @@ async function startEdit(id) {
   const source = current.find(x => x.id === id);
   if (!source) return;
   let p={...source};
-  try{const seller=await PJReports.seller(id);p.seller=seller.seller_name;p.sellerWebsite=seller.seller_website;p.sellerContact=seller.seller_contact;for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
+  try{const seller=await PJReports.seller(id);p.seller=seller.seller_name;p.batch=seller.batch_number;p.sellerWebsite=seller.seller_website;p.sellerContact=seller.seller_contact;for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
   editing = p;
   $('f_name').value = p.name || '';
   $('f_seller').value = p.seller || '';
@@ -365,7 +364,7 @@ async function refreshList() {
     // Read straight from GitHub when connected (always fresh); otherwise from the published site.
     current = S.token ? (await getData()).list : await loadPeptides();
   } catch (e) { current = await loadPeptides(); }
-  try{const names=await PJReports.sellerNames();current=current.map(p=>({...p,seller:names[p.id]||''}));}catch{current=current.map(({seller,...p})=>p);}
+  try{const [names,batches]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers()]);current=current.map(p=>({...p,seller:names[p.id]||'',batch:batches[p.id]||''}));}catch{current=current.map(({seller,batch,...p})=>p);}
   renderRows();
 }
 

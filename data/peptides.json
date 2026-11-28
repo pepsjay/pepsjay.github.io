@@ -3,7 +3,6 @@
     "id": "tb4-10mg-iplnj",
     "name": "TB4 10mg",
     "code": "j9wa",
-    "batch": "PGB0013-GG2BT",
     "capColor": "#0f766e",
     "mass": "11mg",
     "purity": "99.2",
@@ -42,7 +41,6 @@
       "Telegram"
     ],
     "endotoxin": "6.99 EU/Vial",
-    "batch": "967288-000007",
     "capColor": "#c62828",
     "collarColor": "",
     "mass": "68",
@@ -79,7 +77,6 @@
       "Telegram"
     ],
     "endotoxin": "1.05 EU/Vial",
-    "batch": "967298-000002",
     "capColor": "#f4f4f4",
     "collarColor": "#d4af37",
     "mass": "10.8",
@@ -116,7 +113,6 @@
       "Telegram"
     ],
     "endotoxin": "2.8 EU/Vial",
-    "batch": "967287-000007",
     "capColor": "#a4d233",
     "collarColor": "",
     "mass": "46",
@@ -153,7 +149,6 @@
       "Telegram"
     ],
     "endotoxin": "2.5 EU/Vial",
-    "batch": "967301-000001",
     "capColor": "#1f2328",
     "collarColor": "#b82032",
     "mass": "Klow 82mg (KPV 10.79 mg, BPC-157\t12.13 mg, TB-500 (TB4) 10.59 mg)",
@@ -190,7 +185,6 @@
       "Telegram"
     ],
     "endotoxin": "4.0 EU/Vial",
-    "batch": "967292-000003",
     "capColor": "#fa8072",
     "collarColor": "#40e0d0",
     "mass": "13",
