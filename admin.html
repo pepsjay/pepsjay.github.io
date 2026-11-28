@@ -57,6 +57,11 @@
         <div><label>Mass</label><input id="f_mass" placeholder="e.g., 10 mg"></div>
         <div><label>Purity (%)</label><input id="f_purity" type="number" step="0.01" min="0" max="100" placeholder="e.g., 99.2"></div>
       </div>
+      <div class="row">
+        <div><label>Price paid ($) <span class="hint">(total for the order)</span></label><input id="f_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="e.g., 120.00"></div>
+        <div><label>Number of vials</label><input id="f_vials" type="number" step="1" min="1" inputmode="numeric" value="10"></div>
+      </div>
+      <p class="hint" id="perVial" style="margin:4px 0 0"></p>
       <label>Testing report link</label>
       <input id="f_report" type="url" placeholder="https://…">
       <label>…or upload the report PDF <span class="hint">(optional; used instead of the link)</span></label>

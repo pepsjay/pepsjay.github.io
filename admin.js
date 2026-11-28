@@ -180,6 +180,8 @@ $('form').addEventListener('submit', async e => {
       capColor: $('f_cap').value,
       mass: $('f_mass').value.trim(),
       purity: $('f_purity').value.trim(),
+      pricePaid: $('f_price').value.trim(),
+      vialCount: $('f_vials').value.trim() || '10',
       reportUrl,
       images: images.filter(Boolean),
       created: editing?.created || new Date().toISOString(),
@@ -206,6 +208,8 @@ function resetForm() {
   editing = null;
   $('form').reset();
   $('f_id').value = '';
+  $('f_vials').value = '10';
+  updatePerVial();
   $('f_report').placeholder = 'https://…';
   setCap(DEFAULT_CAP);
   $('formTitle').textContent = 'Add a peptide';
@@ -226,6 +230,9 @@ function startEdit(id) {
   setCap(p.capColor || DEFAULT_CAP);
   $('f_mass').value = p.mass || '';
   $('f_purity').value = p.purity || '';
+  $('f_price').value = p.pricePaid || '';
+  $('f_vials').value = p.vialCount || '10';
+  updatePerVial();
   $('f_report').value = p.reportUrl && /^https?:/.test(p.reportUrl) ? p.reportUrl : '';
   $('f_report').placeholder = 'https://…';
   $('formTitle').textContent = `Edit: ${p.name}`;
@@ -330,6 +337,14 @@ async function refreshList() {
 }
 
 function status(id, kind, msg) { const el = $(id); el.className = `status show ${kind}`; el.textContent = msg; }
+
+// ---------- price per vial ----------
+function updatePerVial() {
+  const price = parseFloat($('f_price').value), n = parseInt($('f_vials').value, 10);
+  $('perVial').textContent = price > 0 && n > 0 ? `$${(price / n).toFixed(2)} per vial` : '';
+}
+$('f_price').addEventListener('input', updatePerVial);
+$('f_vials').addEventListener('input', updatePerVial);
 
 // ---------- cap color picker ----------
 function setCap(hex) {

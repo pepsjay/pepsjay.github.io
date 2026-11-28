@@ -48,6 +48,7 @@
           <dt>Seller contact</dt><dd style="word-break:break-word">${contactHtml(p.sellerLink)}</dd>
           <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
+          <dt>Price paid</dt><dd>${priceText(p)}</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
           <dt>Testing report</dt><dd>${report
             ? `<a class="btn small" href="${esc(report)}" target="_blank" rel="noopener">Open report</a>`
@@ -61,6 +62,13 @@
       showQR(p);
       showOthers(p, all);
     });
+
+    function priceText(p) {
+      const price = parseFloat(p.pricePaid), n = parseInt(p.vialCount, 10);
+      if (!(price > 0)) return '—';
+      const total = '$' + price.toFixed(2);
+      return n > 0 ? `${total} for ${n} vial${n === 1 ? '' : 's'} ($${(price / n).toFixed(2)} per vial)` : total;
+    }
 
     // QR for this page. The short link works from this site's own address, no settings needed.
     function showQR(p) {
