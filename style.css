@@ -89,3 +89,10 @@ h2.group .muted { font-weight: 400; }
 .collar-control{margin:14px 0 20px}.collar-control [hidden]{display:none!important}.collar-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:12px;max-width:620px;padding:10px 2px}.collar-control .custom-cap-label{display:flex;align-items:center;gap:12px;margin:8px 0}.collar-control .custom-cap-label input{width:54px;padding:3px}.collar-control #collarOptions{margin-top:10px}.collar-control #collarToggle{font-size:14px}
 
 .pj-header nav>.pj-home{color:white;margin:0;opacity:1;font-size:16px;white-space:nowrap;flex:none;text-decoration:none}.pj-header nav>.pj-home:hover{text-decoration:underline;text-underline-offset:7px}@media(max-width:720px){.pj-header nav>.pj-home{min-height:44px;display:flex;align-items:center;font-size:14px}}
+
+/* Responsive palette: constrain intrinsic grid sizing and keep selection rings inside the card. */
+.form-section,.cap-row,.cap-row>*{min-width:0;max-width:100%}
+#swatches,.collar-swatches{box-sizing:border-box;width:100%;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,44px),1fr));gap:10px;padding:8px 4px}
+#swatches .swatch,.collar-swatches .swatch{width:36px;height:36px;max-width:100%;min-width:0;justify-self:center}
+.cap-row{grid-template-columns:minmax(0,1fr) minmax(120px,200px)}
+@media(max-width:600px){.cap-row{grid-template-columns:minmax(0,1fr)}#swatches,.collar-swatches{grid-template-columns:repeat(auto-fit,minmax(min(100%,36px),1fr));gap:8px}#swatches .swatch,.collar-swatches .swatch{width:32px;height:32px}}
