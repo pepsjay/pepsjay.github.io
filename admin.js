@@ -372,13 +372,13 @@ function setCap(hex) {
   $('f_cap').value = hex;
   const named = CAP_COLORS.find(([, h]) => h.toLowerCase() === hex.toLowerCase());
   $('capName').textContent = named ? `(${named[0]})` : `(custom ${hex})`;
-  document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.hex.toLowerCase() === hex.toLowerCase()));
+  document.querySelectorAll('.swatch').forEach(b => {const on=b.dataset.hex.toLowerCase()===hex.toLowerCase();b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   $('capCustom').value = hex;
   $('capPreview').innerHTML = vialSvg({ name: $('f_name').value || 'Peptide', capColor: hex });
 }
 $('swatches').innerHTML = CAP_COLORS.map(([n, h]) =>
-  `<button type="button" class="swatch" data-hex="${h}" title="${n}" aria-label="${n}" style="background:${h}"></button>`).join('') +
-  `<input type="color" id="capCustom" title="Custom color" aria-label="Custom color">`;
+  `<button type="button" class="swatch" data-hex="${h}" title="${n}" aria-label="${n}" aria-pressed="false" style="background:${h}"></button>`).join('') +
+  `<label class="custom-cap-label">Custom color <input type="color" id="capCustom" title="Custom color" aria-label="Custom color"></label>`;
 $('swatches').addEventListener('click', e => { const b = e.target.closest('.swatch'); if (b) setCap(b.dataset.hex); });
 $('capCustom').addEventListener('input', e => setCap(e.target.value));
 $('f_name').addEventListener('input', () => setCap($('f_cap').value));
