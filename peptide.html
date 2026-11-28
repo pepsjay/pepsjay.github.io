@@ -6,6 +6,7 @@
   <title>Peptide</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>.seller-link-field{white-space:pre-wrap;overflow-wrap:anywhere}.seller-link{color:#245b91;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.detail-platforms{display:flex;flex-wrap:wrap;gap:8px}.detail-platform{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;background:#fff;color:#151618;max-width:100%}.detail-platform img,.detail-platform svg{flex:0 0 23px;width:23px;height:23px;object-fit:contain}</style>
 </head>
 <body>
   <header class="pj-header"><a class="pj-brand" href="./"><img id="brandShield" alt="" width="72" height="80"><span>PEPPER JAY<small>RESEARCH</small></span></a><nav><details class="pj-nav"><summary>Inventory ▾</summary><div><a href="./">Inventory</a><a href="admin.html">Manage / Edit</a></div></details><details class="pj-nav"><summary>Calculator ▾</summary><div><a href="./#dose">Peptide Dose</a><a href="./#converter">Unit Converter</a></div></details><a class="pj-sign-in" href="account.html">Sign-In</a></nav></header>
@@ -28,6 +29,36 @@
     const id = new URLSearchParams(location.search).get('id');
     const out = document.getElementById('out');
 
+    const platformIcons = {"Whatsapp":"<img src=\"https://upload.wikimedia.org/wikipedia/commons/4/4c/WhatsApp_Logo_green.svg\" width=\"23\" height=\"23\" alt=\"\" style=\"object-fit:contain;flex:0 0 23px;background:#fff;border-radius:4px\" referrerpolicy=\"no-referrer\">","Telegram":"<img src=\"https://upload.wikimedia.org/wikipedia/commons/8/83/Telegram_2019_Logo.svg\" width=\"23\" height=\"23\" alt=\"\" style=\"object-fit:contain;flex:0 0 23px;background:#fff;border-radius:4px\" referrerpolicy=\"no-referrer\">","Discord":"<img src=\"https://cdn.simpleicons.org/discord/5865F2\" width=\"23\" height=\"23\" alt=\"\" style=\"object-fit:contain;flex:0 0 23px;background:#fff;border-radius:4px\" referrerpolicy=\"no-referrer\">","Therma":"<img src=\"https://upload.wikimedia.org/wikipedia/commons/5/56/Threema_app_logo_SVG.svg\" width=\"23\" height=\"23\" alt=\"\" style=\"object-fit:contain;flex:0 0 23px;background:#fff;border-radius:4px\" referrerpolicy=\"no-referrer\">","Zeko/Pep Chat":"<img src=\"https://zeko.chat/assets/logo.png\" width=\"23\" height=\"23\" alt=\"\" style=\"object-fit:contain;flex:0 0 23px;background:#fff;border-radius:4px\" referrerpolicy=\"no-referrer\">","E-Mail":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 7 9-7\"/></svg>"};
+    function platformDisplay(values) {
+      if (!Array.isArray(values) || !values.length) return '—';
+      return '<div class="detail-platforms">'+values.map(value=>{
+        const name=String(value);
+        const key=Object.keys(platformIcons).find(k=>k.toLowerCase()===name.toLowerCase());
+        return '<span class="detail-platform">'+(key?platformIcons[key]:'')+esc(name)+'</span>';
+      }).join('')+'</div>';
+    }
+    function sellerLinks(value) {
+      const str=String(value??'');
+      if(!str.trim())return '—';
+      const pattern=/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi;
+      let html='',last=0;
+      for(const match of str.matchAll(pattern)){
+        const start=match.index;
+        if(start>0&&/[\w@]/.test(str[start-1]))continue;
+        let raw=match[0],tail='';
+        while(/[.,;:!?]$/.test(raw)){tail=raw.slice(-1)+tail;raw=raw.slice(0,-1)}
+        while(raw.endsWith(')')&&(raw.match(/\)/g)||[]).length>(raw.match(/\(/g)||[]).length){tail=')'+tail;raw=raw.slice(0,-1)}
+        html+=esc(str.slice(last,start));
+        const candidate=/^www\./i.test(raw)?'https://'+raw:raw;
+        let valid=false;
+        try{const u=new URL(candidate);valid=['http:','https:'].includes(u.protocol)&&!!u.hostname;}catch{}
+        html+=valid?'<a class="seller-link" href="'+esc(candidate)+'" target="_blank" rel="noopener noreferrer">'+esc(raw)+'</a>':esc(raw);
+        html+=esc(tail);last=start+match[0].length;
+      }
+      return html+esc(str.slice(last));
+    }
+
     loadPeptides().then(all => {
       const p = all.find(x => x.id === id);
       if (!p) {
@@ -43,7 +74,7 @@
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
         <dl class="facts">
           <dt>Manufacturer / seller</dt><dd>${esc(p.seller) || '—'}</dd>
-          <dt>Seller Website</dt><dd>${esc(p.sellerWebsite??(isWebLink(p.sellerLink)?p.sellerLink:""))||"—"}</dd><dt>Seller Contact</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.sellerContact??(isWebLink(p.sellerLink)?"":p.sellerLink))||"—"}</dd><dt>Contact platforms</dt><dd>${esc(Array.isArray(p.sellerPlatforms)?p.sellerPlatforms.join(" · "):"")||"—"}</dd>
+          <dt>Seller Website</dt><dd class="seller-link-field">${sellerLinks(p.sellerWebsite??(isWebLink(p.sellerLink)?p.sellerLink:""))}</dd><dt>Seller Contact</dt><dd class="seller-link-field">${sellerLinks(p.sellerContact??(isWebLink(p.sellerLink)?"":p.sellerLink))}</dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
           <dt>Batch No.</dt><dd>${esc(p.batch) || '—'}</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
