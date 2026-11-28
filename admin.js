@@ -107,7 +107,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list);
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -158,6 +158,7 @@ $('form').addEventListener('submit', async e => {
   const btn = $('submitBtn');
   btn.disabled = true;
   try {
+    await PJReports.member();
     const name = $('f_name').value.trim();
     const id = editing ? editing.id : `${slugify(name)}-${Date.now().toString(36).slice(-5)}`;
     const stamp = Date.now().toString(36);
@@ -189,9 +190,11 @@ $('form').addEventListener('submit', async e => {
     }
     for(const {n,s,f,ext} of pendingReports){
       status('formStatus','info','Uploading Testing Report '+n+' Record…');
-      reportFields['reportFile'+s]=await uploadBlob(f,`reports/${id}-report${n}-${stamp}.${ext}`,`Testing Report ${n} for ${name}`);
+      const fd=new FormData();fd.append('peptide_id',id);fd.append('report_number',String(n));fd.append('file',f);reportFields['reportFile'+s]=(await PJReports.admin(S.token,fd)).storage_path;
     }
 
+    const privateRows=[1,2,3].map(n=>{const s=n===1?'':String(n);return {report_number:n,online_url:reportFields['reportUrl'+s]||'',storage_path:reportFields['reportFile'+s]||''}});
+    await PJReports.admin(S.token,{peptide_id:id,reports:privateRows});
     const entry = {
       ...(editing || {}),
       id, name,
@@ -209,7 +212,7 @@ $('form').addEventListener('submit', async e => {
       purity: $('f_purity').value.trim(),
       pricePaid: $('f_price').value.trim(),
       vialCount: $('f_vials').value.trim() || '10',
-      ...reportFields,
+      reportAvailability: privateRows.map(r=>({n:r.report_number,link:!!r.online_url,file:!!r.storage_path})),
       images: images.filter(Boolean),
       created: editing?.created || new Date().toISOString(),
       ...(editing ? { updated: new Date().toISOString() } : {}),
@@ -246,9 +249,11 @@ function resetForm() {
 }
 $('cancelEdit').onclick = () => { resetForm(); $('formStatus').className = 'status'; };
 
-function startEdit(id) {
-  const p = current.find(x => x.id === id);
-  if (!p) return;
+async function startEdit(id) {
+  const source = current.find(x => x.id === id);
+  if (!source) return;
+  let p={...source};
+  try{for(const r of await PJReports.get(id)){const s=r.report_number===1?'':String(r.report_number);p['reportUrl'+s]=r.online_url;p['reportFile'+s]=r.storage_path;}}catch(e){status('formStatus','err',e.message+' Use Sign-In, then return here.');return;}
   editing = p;
   $('f_name').value = p.name || '';
   $('f_seller').value = p.seller || '';
@@ -264,8 +269,9 @@ function startEdit(id) {
   for(const n of [1,2,3]){
     const s=n===1?'':String(n),file=n===1?reportFileOf(p):p['reportFile'+s]||'';
     $('f_reportFile'+s).value='';
-    $('curFile'+s).innerHTML=file?`Current record: <a href="${esc(safeUrl(file))}" target="_blank" rel="noopener noreferrer">${esc(file.split('/').pop())}</a><label class="remove-report"><input type="checkbox" id="f_removeFile${s}"> Remove this record</label>`:'';
+    $('curFile'+s).innerHTML=file?`Current record: <button type="button" class="btn small secondary" data-private-view="${n}">View private record</button><label class="remove-report"><input type="checkbox" id="f_removeFile${s}"> Remove this record</label>`:'';
   }
+  for(const el of document.querySelectorAll('[data-private-view]'))el.onclick=async()=>{try{await PJReports.open(p.id,+el.dataset.privateView,'file')}catch(e){status('formStatus','err',e.message)}};
   $('formTitle').textContent = `Edit: ${p.name}`;
   $('submitBtn').textContent = 'Save changes';
   $('cancelEdit').style.display = '';

@@ -1,0 +1,43 @@
+/* Authenticated access to private testing reports. No service key in browser. */
+const PJReports=(()=>{
+ const base='https://dsgwmhurihhjmprlofdy.supabase.co',key="sb_publishable_Ao3s4XucmE57E0iFGUUucg_ZZDMtYIH",storage='pj-private-session',bucket='pj-private-reports';
+ const path=s=>s.split('/').map(encodeURIComponent).join('/');
+ function session(){try{return JSON.parse(sessionStorage.getItem(storage)||'null')}catch{return null}}
+ async function token(){
+   let s=session();if(!s?.access_token)throw Error('Sign in to access testing reports.');
+   if(s.expires_at&&s.expires_at*1000<Date.now()+30000){
+     const r=await fetch(base+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token}),cache:'no-store'});
+     if(!r.ok){sessionStorage.removeItem(storage);throw Error('Session expired. Sign in again.')}
+     s=await r.json();sessionStorage.setItem(storage,JSON.stringify(s));
+   }
+   return s.access_token;
+ }
+ async function request(endpoint,opts={}){
+   const t=await token();
+   const r=await fetch(base+endpoint,{...opts,cache:'no-store',headers:{apikey:key,Authorization:'Bearer '+t,...opts.headers}});
+   if(!r.ok){let msg='Access denied or request unavailable.';try{const body=await r.json();if(endpoint.startsWith('/functions/'))msg=body.error||msg}catch{}throw Error(r.status===401?'Session expired. Sign in again.':msg)}
+   return r.status===204?null:r.json();
+ }
+ async function member(){const r=await request('/rest/v1/pj_inventory_members?select=slot');if(!Array.isArray(r)||r.length!==1)throw Error('Authorized membership required.');return r[0]}
+ async function get(id){await member();return request('/rest/v1/pj_testing_reports?select=report_number,online_url,storage_path&peptide_id=eq.'+encodeURIComponent(id)+'&order=report_number')}
+ async function sign(pathname){
+   await member();
+   const r=await request('/storage/v1/object/sign/'+bucket+'/'+path(pathname),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expiresIn:60})});
+   const raw=r.signedURL||r.signedUrl;if(typeof raw!=='string')throw Error('Report unavailable.');
+   const u=new URL(raw.startsWith('/object/')?'/storage/v1'+raw:raw,base);
+   if(u.origin!==base||!u.pathname.startsWith('/storage/v1/object/sign/'+bucket+'/'))throw Error('Invalid document URL.');
+   return u.href;
+ }
+ async function admin(token,body){return request('/functions/v1/pj-report-admin',{method:'POST',headers:{'x-pj-github':token,...(body instanceof FormData?{}:{'Content-Type':'application/json'})},body:body instanceof FormData?body:JSON.stringify(body)})}
+ function signInHref(){return 'account.html?return='+encodeURIComponent(location.pathname.split('/').pop()+location.search)}
+ function openWindow(){const w=window.open('about:blank','_blank');if(!w)throw Error('Allow pop-ups to open the report.');w.opener=null;return w}
+ async function open(id,n,type){
+   const w=openWindow();
+   try{const r=(await get(id)).find(x=>x.report_number===n);if(!r)throw Error('Report unavailable.');
+     const href=type==='file'?await sign(r.storage_path):r.online_url;
+     const u=new URL(href);if(!['http:','https:'].includes(u.protocol))throw Error('Invalid report URL.');
+     w.location.replace(u.href);
+   }catch(e){w.close();throw e}
+ }
+ return {member,get,sign,admin,signInHref,open,hasSession:()=>!!session()?.access_token};
+})();

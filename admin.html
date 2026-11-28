@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  
   <title>Add / manage · Pepper Jay Research</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -59,7 +61,7 @@
         <div><label>Number of vials</label><input id="f_vials" type="number" step="1" min="1" inputmode="numeric" value="10"></div>
       </div>
       <p class="hint" id="perVial" style="margin:4px 0 0"></p>
-      </section><section class="form-section"><div class="eyebrow">05 · Analytical documentation</div><h2>Testing reports</h2><p class="hint">Add an online link, a PDF or image record, or both for each testing report. All fields are optional.</p><div class="report-group"><div class="eyebrow">Report 01</div><label for="f_report">Testing Report 1</label><input id="f_report" type="url" placeholder="https://…"><label for="f_reportFile">Testing Report 1 Record</label><div id="curFile" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div>
+      </section><section class="form-section"><div class="eyebrow">05 · Analytical documentation</div><h2>Testing reports</h2><p class="hint"><a href="account.html?return=admin.html">Sign in to manage private reports</a> before saving.</p><p class="hint">Add an online link, a PDF or image record, or both for each testing report. All fields are optional. Reports are private and require an authorized member login.</p><div class="report-group"><div class="eyebrow">Report 01</div><label for="f_report">Testing Report 1</label><input id="f_report" type="url" placeholder="https://…"><label for="f_reportFile">Testing Report 1 Record</label><div id="curFile" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div>
 <div class="report-group"><div class="eyebrow">Report 02</div><label for="f_report2">Testing Report 2</label><input id="f_report2" type="url" placeholder="https://…"><label for="f_reportFile2">Testing Report 2 Record</label><div id="curFile2" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile2" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div>
 <div class="report-group"><div class="eyebrow">Report 03</div><label for="f_report3">Testing Report 3</label><input id="f_report3" type="url" placeholder="https://…"><label for="f_reportFile3">Testing Report 3 Record</label><div id="curFile3" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile3" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div></section><section class="form-section"><div class="eyebrow">06 · Attachments</div><h2>Peptide photographs</h2><div class="row">
         <div><label>Image 1</label><input id="f_img1" type="file" accept="image/*"></div>
@@ -92,6 +94,6 @@
   </main>
   <script src="pepper-brand.js"></script>
   <script src="app.js"></script>
-  <script>document.getElementById("brandShield").src=pepperShield;</script><script src="admin.js"></script>
+  <script>document.getElementById("brandShield").src=pepperShield;</script><script src="private-reports.js"></script><script src="admin.js"></script>
 <script src="navigation.js"></script></body>
 </html>

@@ -9,7 +9,6 @@
     "capColor": "#0f766e",
     "mass": "11mg",
     "purity": "99.2",
-    "reportUrl": "https://verify.janoshik.com/tests/40823-TB4_10_mg_KKUEPAN1SVXD",
     "images": [
       "images/tb4-10mg-iplnj-1-mwziplnj.jpg",
       "images/tb4-10mg-iplnj-2-mwziplnj.jpg"
@@ -21,11 +20,23 @@
     "sellerPlatforms": [],
     "endotoxin": "",
     "collarColor": "",
-    "reportFile": "",
-    "reportUrl2": "",
-    "reportFile2": "",
-    "reportUrl3": "",
-    "reportFile3": ""
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ]
   },
   {
     "id": "tirzepatide-60mg-t60-lpig8",
@@ -46,16 +57,27 @@
     "purity": "99.8",
     "pricePaid": "130.00",
     "vialCount": "10",
-    "reportUrl": "https://verify.janoshik.com/tests/241605_4V9W5KVGQ7Z9",
-    "reportFile": "reports/tirzepatide-60mg-t60-lpig8-report1-mx0lpig9.png",
-    "reportUrl2": "https://verify.janoshik.com/tests/244861_MBC3EHMUNL9Q",
-    "reportFile2": "reports/tirzepatide-60mg-t60-lpig8-report2-mx0lpig9.png",
-    "reportUrl3": "https://verify.janoshik.com/tests/241359_QYZ48L9GIKQ8",
-    "reportFile3": "reports/tirzepatide-60mg-t60-lpig8-report3-mx0lpig9.png",
     "images": [
       "images/tirzepatide-60mg-t60-lpig8-1-mx0lpig9.jpg"
     ],
-    "created": "2026-11-28T16:04:55.865Z"
+    "created": "2026-11-28T16:04:55.865Z",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": true,
+        "file": true
+      }
+    ]
   },
   {
     "id": "tesamorelin-10mg-m1ada",
@@ -76,16 +98,27 @@
     "purity": "99.6",
     "pricePaid": "125.00",
     "vialCount": "10",
-    "reportUrl": "https://verify.janoshik.com/tests/241612_YT5TV5YRMKLN",
-    "reportFile": "reports/tesamorelin-10mg-m1ada-report1-mx0m1adb.png",
-    "reportUrl2": "https://verify.janoshik.com/tests/245536_HVM68716LV21",
-    "reportFile2": "reports/tesamorelin-10mg-m1ada-report2-mx0m1adb.png",
-    "reportUrl3": "https://verify.janoshik.com/tests/241365_TUWU981YHG3H",
-    "reportFile3": "reports/tesamorelin-10mg-m1ada-report3-mx0m1adb.png",
     "images": [
       "images/tesamorelin-10mg-m1ada-1-mx0m1adb.jpg"
     ],
-    "created": "2026-11-28T16:14:05.253Z"
+    "created": "2026-11-28T16:14:05.253Z",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": true,
+        "file": true
+      }
+    ]
   },
   {
     "id": "retatrutide-40mg-r40-m8izr",
@@ -106,16 +139,27 @@
     "purity": "99.8",
     "pricePaid": "190.00",
     "vialCount": "10",
-    "reportUrl": "https://verify.janoshik.com/tests/241608_4BLZ73IR7SLZ",
-    "reportFile": "reports/retatrutide-40mg-r40-m8izr-report1-mx0m8izs.png",
-    "reportUrl2": "https://verify.janoshik.com/tests/241362_R2IUUXICQ5HA",
-    "reportFile2": "reports/retatrutide-40mg-r40-m8izr-report2-mx0m8izs.png",
-    "reportUrl3": "",
-    "reportFile3": "",
     "images": [
       "images/retatrutide-40mg-r40-m8izr-1-mx0m8izs.jpg"
     ],
-    "created": "2026-11-28T16:19:41.702Z"
+    "created": "2026-11-28T16:19:41.702Z",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ]
   },
   {
     "id": "klow-80mg-mrk6v",
@@ -136,16 +180,27 @@
     "purity": "",
     "pricePaid": "185.00",
     "vialCount": "10",
-    "reportUrl": "https://verify.janoshik.com/tests/241617_SG62HHPW8SJH",
-    "reportFile": "reports/klow-80mg-mrk6v-report1-mx0mrk6v.png",
-    "reportUrl2": "https://verify.janoshik.com/tests/241371_SF8WZ8IJ6Y4J",
-    "reportFile2": "reports/klow-80mg-mrk6v-report2-mx0mrk6v.png",
-    "reportUrl3": "",
-    "reportFile3": "",
     "images": [
       "images/klow-80mg-mrk6v-1-mx0mrk6v.jpg"
     ],
-    "created": "2026-11-28T16:34:29.528Z"
+    "created": "2026-11-28T16:34:29.528Z",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ]
   },
   {
     "id": "bpc157-10mg-rmo75",
@@ -166,13 +221,24 @@
     "purity": "99.8",
     "pricePaid": "50.00",
     "vialCount": "10",
-    "reportUrl": "https://verify.janoshik.com/tests/241613_L6TVEHWLC3NS",
-    "reportFile": "reports/bpc157-10mg-rmo75-report1-mx0rmo75.png",
-    "reportUrl2": "https://verify.janoshik.com/tests/241366_YAGGEAYQX4DZ",
-    "reportFile2": "reports/bpc157-10mg-rmo75-report2-mx0rmo75.png",
-    "reportUrl3": "",
-    "reportFile3": "",
     "images": [],
-    "created": "2026-11-28T18:50:37.730Z"
+    "created": "2026-11-28T18:50:37.730Z",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ]
   }
 ]
