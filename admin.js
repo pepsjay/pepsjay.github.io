@@ -162,13 +162,16 @@ $('form').addEventListener('submit', async e => {
       images[i] = await uploadBlob(blob, `images/${id}-${i + 1}-${stamp}.jpg`, `Image ${i + 1} for ${name}`);
     }
 
-    let reportUrl = $('f_report').value.trim();
+    // Keep both: the online link and the uploaded file.
+    const link = $('f_report').value.trim();
+    const reportUrl = isWebLink(link) ? link : '';
+    let reportFile = editing ? reportFileOf(editing) : '';
+    if (editing && $('f_removeFile') && $('f_removeFile').checked) reportFile = '';
     const rf = $('f_reportFile').files[0];
-    if (editing && !reportUrl && !rf) reportUrl = editing.reportUrl || '';  // keep existing report
     if (rf) {
       status('formStatus', 'info', 'Uploading report…');
       const ext = (rf.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '');
-      reportUrl = await uploadBlob(rf, `reports/${id}-${stamp}.${ext}`, `Report for ${name}`);
+      reportFile = await uploadBlob(rf, `reports/${id}-${stamp}.${ext}`, `Report for ${name}`);
     }
 
     const entry = {
@@ -183,6 +186,7 @@ $('form').addEventListener('submit', async e => {
       pricePaid: $('f_price').value.trim(),
       vialCount: $('f_vials').value.trim() || '10',
       reportUrl,
+      reportFile,
       images: images.filter(Boolean),
       created: editing?.created || new Date().toISOString(),
       ...(editing ? { updated: new Date().toISOString() } : {}),
@@ -210,7 +214,7 @@ function resetForm() {
   $('f_id').value = '';
   $('f_vials').value = '10';
   updatePerVial();
-  $('f_report').placeholder = 'https://…';
+  $('curFile').innerHTML = '';
   setCap(DEFAULT_CAP);
   $('formTitle').textContent = 'Add a peptide';
   $('submitBtn').textContent = 'Save peptide page';
@@ -233,14 +237,14 @@ function startEdit(id) {
   $('f_price').value = p.pricePaid || '';
   $('f_vials').value = p.vialCount || '10';
   updatePerVial();
-  $('f_report').value = p.reportUrl && /^https?:/.test(p.reportUrl) ? p.reportUrl : '';
-  $('f_report').placeholder = 'https://…';
+  $('f_report').value = reportLinkOf(p);
+  const file = reportFileOf(p);
+  $('curFile').innerHTML = file ? `Current file: <a href="${esc(safeUrl(file))}" target="_blank" rel="noopener">${esc(file.split('/').pop())}</a>
+    <label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:4px 0 0"><input type="checkbox" id="f_removeFile" style="width:auto"> Remove this file</label>` : '';
   $('formTitle').textContent = `Edit: ${p.name}`;
   $('submitBtn').textContent = 'Save changes';
   $('cancelEdit').style.display = '';
   $('editHint').style.display = '';
-  // Keep an uploaded report if the link box is left blank.
-  if (p.reportUrl && !/^https?:/.test(p.reportUrl)) $('f_report').placeholder = `Current: uploaded file (${p.reportUrl})`;
   $('formTitle').scrollIntoView({ behavior: 'smooth' });
 }
 

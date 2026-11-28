@@ -30,6 +30,13 @@ function contactHtml(v) {
   return safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
 }
 
+// Report link (online) and uploaded report file are stored separately.
+// Older entries kept an uploaded file path in reportUrl.
+const isWebLink = u => /^https?:\/\//i.test(String(u || ''));
+function reportLinkOf(p) { return isWebLink(p.reportUrl) ? p.reportUrl : ''; }
+function reportFileOf(p) { return p.reportFile || (p.reportUrl && !isWebLink(p.reportUrl) ? p.reportUrl : ''); }
+const isPdf = u => /\.pdf($|[?#])/i.test(String(u || ''));
+
 function purityPill(p) {
   if (p === '' || p == null) return '';
   const n = parseFloat(p);

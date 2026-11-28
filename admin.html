@@ -64,13 +64,14 @@
       <p class="hint" id="perVial" style="margin:4px 0 0"></p>
       <label>Testing report link</label>
       <input id="f_report" type="url" placeholder="https://…">
-      <label>…or upload the report PDF <span class="hint">(optional; used instead of the link)</span></label>
+      <label>Upload the report (PDF or photo) <span class="hint">(shown on the page; the link is kept too)</span></label>
+      <div id="curFile" class="hint" style="margin:0 0 6px"></div>
       <input id="f_reportFile" type="file" accept="application/pdf,image/*">
       <div class="row">
         <div><label>Image 1</label><input id="f_img1" type="file" accept="image/*"></div>
         <div><label>Image 2</label><input id="f_img2" type="file" accept="image/*"></div>
       </div>
-      <p class="hint" id="editHint" style="display:none">Leave an image or report empty to keep the current one.</p>
+      <p class="hint" id="editHint" style="display:none">Leave an image or report file empty to keep the current one.</p>
       <p style="margin-top:18px">
         <button class="btn" id="submitBtn" type="submit">Save peptide page</button>
         <button class="btn secondary" id="cancelEdit" type="button" style="display:none">Cancel edit</button>
