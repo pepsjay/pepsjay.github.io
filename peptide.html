@@ -36,7 +36,7 @@
         return;
       }
       document.title = p.name + ' · Pepper Jay Research';
-      const link = safeUrl(reportLinkOf(p)), file = safeUrl(reportFileOf(p));
+      const reports=[1,2,3].map(n=>{const s=n===1?'':String(n),raw=n===1?reportLinkOf(p):p['reportUrl'+s];return {n,link:isWebLink(raw)?safeUrl(raw):'',file:safeUrl(n===1?reportFileOf(p):p['reportFile'+s])}});
       const imgs = (p.images || []).map(safeUrl).filter(Boolean);
       out.innerHTML = `
         <div class="detail-head"><div class="detail-vial">${vialSvg(p)}</div><div><div class="eyebrow">Peptide record</div><h1>${esc(p.name)}</h1><p class="muted">${esc(p.seller)}</p><div class="detail-stats">${[["Batch No.",p.batch],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"],["Endotoxin",p.endotoxin]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b>${esc(v||"—")}</b></div>`).join("")}</div></div></div>
@@ -48,24 +48,13 @@
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
-          <dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Testing Report 1</dt><dd>${[
-            file ? `<a class="btn small" href="#report">View report</a>` : '',
-            link ? `<a class="btn small secondary" href="${esc(link)}" target="_blank" rel="noopener">Online report</a>` : '',
-          ].filter(Boolean).join(' ') || '—'}</dd>
-          ${[2,3].map(n=>{const url=isWebLink(p["reportUrl"+n])?safeUrl(p["reportUrl"+n]):"";return `<dt>Testing Report ${n}</dt><dd>${url?`<a class="btn small secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View report ${n}</a>`:"—"}</dd>`}).join("")}<dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
+          <dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd>${reports.map(({n,link,file})=>`<dt>Testing Report ${n}</dt><dd>${[link?`<a class="btn small secondary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Online report ${n}</a>`:'',file?`<a class="btn small" href="#report-${n}">View record ${n}</a>`:''].filter(Boolean).join(' ')||'—'}</dd>`).join('')}<dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
           <dt>Added</dt><dd>${fmtDate(p.created)}${p.updated ? ' · updated ' + fmtDate(p.updated) : ''}</dd>
         </dl>
         ${imgs.length ? `<div class="photos">${imgs.map(src =>
           `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(p.name)} photo"></a>`
         ).join('')}</div>` : ''}
-        ${file ? `<div id="report" style="margin-top:18px">
-          <h2 style="margin:0 0 10px">Test report</h2>
-          ${isPdf(file)
-            ? `<iframe src="${esc(file)}" title="Test report PDF" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>`
-            : `<a href="${esc(file)}" target="_blank" rel="noopener"><img src="${esc(file)}" alt="Test report" style="width:100%;border-radius:10px;border:1px solid var(--line)"></a>`}
-          <p style="margin-top:8px"><a class="btn small secondary" href="${esc(file)}" target="_blank" rel="noopener">Open full size</a>
-          ${link ? ` <a class="btn small secondary" href="${esc(link)}" target="_blank" rel="noopener">Online report</a>` : ''}</p>
-        </div>` : ''}`;
+        ${reports.filter(r=>r.file).map(({n,file,link})=>`<section class="report-group" id="report-${n}"><div class="eyebrow">Analytical documentation</div><h2>Testing Report ${n} Record</h2>${isPdf(file)?`<iframe src="${esc(file)}" title="Testing Report ${n} PDF" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:white"></iframe>`:`<a href="${esc(file)}" target="_blank" rel="noopener noreferrer"><img src="${esc(file)}" alt="Testing Report ${n} Record" style="width:100%;border:1px solid var(--line);border-radius:10px" loading="lazy"></a>`}<p><a class="btn small secondary" href="${esc(file)}" target="_blank" rel="noopener noreferrer">Open full record</a> ${link?`<a class="btn small secondary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Online report</a>`:''}</p></section>`).join('')}`;
       showQR(p);
       showOthers(p, all);
     });

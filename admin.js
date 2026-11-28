@@ -171,16 +171,25 @@ $('form').addEventListener('submit', async e => {
       images[i] = await uploadBlob(blob, `images/${id}-${i + 1}-${stamp}.jpg`, `Image ${i + 1} for ${name}`);
     }
 
-    // Keep both: the online link and the uploaded file.
-    const link = $('f_report').value.trim();
-    const reportUrl = isWebLink(link) ? link : '';
-    let reportFile = editing ? reportFileOf(editing) : '';
-    if (editing && $('f_removeFile') && $('f_removeFile').checked) reportFile = '';
-    const rf = $('f_reportFile').files[0];
-    if (rf) {
-      status('formStatus', 'info', 'Uploading report…');
-      const ext = (rf.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '');
-      reportFile = await uploadBlob(rf, `reports/${id}-${stamp}.${ext}`, `Report for ${name}`);
+    // Keep each report link and its independent attachment.
+    const reportFields = {};
+    const pendingReports = [];
+    for (const n of [1,2,3]) {
+      const s=n===1?'':String(n), url=$('f_report'+s).value.trim(), f=$('f_reportFile'+s).files[0];
+      if(url && !isWebLink(url)) throw Error('Testing Report '+n+' must be an HTTP or HTTPS link.');
+      reportFields['reportUrl'+s]=url;
+      reportFields['reportFile'+s]=editing && !$('f_removeFile'+s)?.checked ? (n===1?reportFileOf(editing):editing['reportFile'+s]||'') : '';
+      if(f){
+        if(f.size>25*1024*1024)throw Error('Testing Report '+n+' exceeds 25 MB.');
+        const types={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/bmp':'bmp','image/tiff':'tiff','image/avif':'avif','image/heic':'heic','image/heif':'heif'};
+        const ext=types[f.type];
+        if(!ext)throw Error('Testing Report '+n+': choose a PDF or supported image (JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC or HEIF).');
+        pendingReports.push({n,s,f,ext});
+      }
+    }
+    for(const {n,s,f,ext} of pendingReports){
+      status('formStatus','info','Uploading Testing Report '+n+' Record…');
+      reportFields['reportFile'+s]=await uploadBlob(f,`reports/${id}-report${n}-${stamp}.${ext}`,`Testing Report ${n} for ${name}`);
     }
 
     const entry = {
@@ -193,16 +202,13 @@ $('form').addEventListener('submit', async e => {
       sellerContact: $('f_sellerLink').value.trim(),
       sellerPlatforms: chosenPlatforms(),
       endotoxin: $('f_endotoxin').value.trim(),
-      reportUrl2: $('f_report2').value.trim(),
-      reportUrl3: $('f_report3').value.trim(),
       batch: $('f_batch').value.trim(),
       capColor: $('f_cap').value,
       mass: $('f_mass').value.trim(),
       purity: $('f_purity').value.trim(),
       pricePaid: $('f_price').value.trim(),
       vialCount: $('f_vials').value.trim() || '10',
-      reportUrl,
-      reportFile,
+      ...reportFields,
       images: images.filter(Boolean),
       created: editing?.created || new Date().toISOString(),
       ...(editing ? { updated: new Date().toISOString() } : {}),
@@ -230,7 +236,7 @@ function resetForm() {
   $('f_id').value = '';
   $('f_vials').value = '10';
   updatePerVial();
-  $('curFile').innerHTML = '';
+  for(const s of ['', '2', '3']) $('curFile'+s).innerHTML = '';
   setCap(DEFAULT_CAP);
   $('formTitle').textContent = 'Add a peptide';
   $('submitBtn').textContent = 'Save peptide page';
@@ -254,9 +260,11 @@ function startEdit(id) {
   $('f_vials').value = p.vialCount || '10';
   updatePerVial();
   $('f_report').value = reportLinkOf(p);
-  const file = reportFileOf(p);
-  $('curFile').innerHTML = file ? `Current file: <a href="${esc(safeUrl(file))}" target="_blank" rel="noopener">${esc(file.split('/').pop())}</a>
-    <label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:4px 0 0"><input type="checkbox" id="f_removeFile" style="width:auto"> Remove this file</label>` : '';
+  for(const n of [1,2,3]){
+    const s=n===1?'':String(n),file=n===1?reportFileOf(p):p['reportFile'+s]||'';
+    $('f_reportFile'+s).value='';
+    $('curFile'+s).innerHTML=file?`Current record: <a href="${esc(safeUrl(file))}" target="_blank" rel="noopener noreferrer">${esc(file.split('/').pop())}</a><label class="remove-report"><input type="checkbox" id="f_removeFile${s}"> Remove this record</label>`:'';
+  }
   $('formTitle').textContent = `Edit: ${p.name}`;
   $('submitBtn').textContent = 'Save changes';
   $('cancelEdit').style.display = '';
