@@ -46,5 +46,35 @@
       "images/tirzepatide-60mg-t60-lpig8-1-mx0lpig9.jpg"
     ],
     "created": "2026-11-28T16:04:55.865Z"
+  },
+  {
+    "id": "tesamorelin-10mg-m1ada",
+    "name": "Tesamorelin 10mg",
+    "code": "abmt",
+    "seller": "Aavant",
+    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerWebsite": "https://aavant.net/",
+    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "1.05 EU/Vial",
+    "batch": "967298-000002",
+    "capColor": "#f4f4f4",
+    "collarColor": "#d4af37",
+    "mass": "10.8",
+    "purity": "99.6",
+    "pricePaid": "125.00",
+    "vialCount": "10",
+    "reportUrl": "https://verify.janoshik.com/tests/241612_YT5TV5YRMKLN",
+    "reportFile": "reports/tesamorelin-10mg-m1ada-report1-mx0m1adb.png",
+    "reportUrl2": "https://verify.janoshik.com/tests/245536_HVM68716LV21",
+    "reportFile2": "reports/tesamorelin-10mg-m1ada-report2-mx0m1adb.png",
+    "reportUrl3": "https://verify.janoshik.com/tests/241365_TUWU981YHG3H",
+    "reportFile3": "reports/tesamorelin-10mg-m1ada-report3-mx0m1adb.png",
+    "images": [
+      "images/tesamorelin-10mg-m1ada-1-mx0m1adb.jpg"
+    ],
+    "created": "2026-11-28T16:14:05.253Z"
   }
 ]
