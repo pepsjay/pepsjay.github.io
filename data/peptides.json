@@ -16,5 +16,35 @@
     ],
     "created": "2026-11-27T21:53:13.352Z",
     "updated": "2026-11-27T22:08:36.193Z"
+  },
+  {
+    "id": "tirzepatide-60mg-t60-lpig8",
+    "name": "Tirzepatide 60mg (T60)",
+    "code": "pkm5",
+    "seller": "Aavant",
+    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerWebsite": "https://aavant.net/",
+    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "6.99 EU/Vial",
+    "batch": "967288-000007",
+    "capColor": "#c62828",
+    "collarColor": "",
+    "mass": "68",
+    "purity": "99.8",
+    "pricePaid": "130.00",
+    "vialCount": "10",
+    "reportUrl": "https://verify.janoshik.com/tests/241605_4V9W5KVGQ7Z9",
+    "reportFile": "reports/tirzepatide-60mg-t60-lpig8-report1-mx0lpig9.png",
+    "reportUrl2": "https://verify.janoshik.com/tests/244861_MBC3EHMUNL9Q",
+    "reportFile2": "reports/tirzepatide-60mg-t60-lpig8-report2-mx0lpig9.png",
+    "reportUrl3": "https://verify.janoshik.com/tests/241359_QYZ48L9GIKQ8",
+    "reportFile3": "reports/tirzepatide-60mg-t60-lpig8-report3-mx0lpig9.png",
+    "images": [
+      "images/tirzepatide-60mg-t60-lpig8-1-mx0lpig9.jpg"
+    ],
+    "created": "2026-11-28T16:04:55.865Z"
   }
 ]
