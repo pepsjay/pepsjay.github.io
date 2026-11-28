@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peptide Tracker</title>
+  <title>JA Research</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <a href="./">Peptide Tracker</a>
-    <nav><a href="admin.html">Add / manage</a></nav>
+    <a href="./">JA Research</a>
+    <nav><a href="research.html">Research tools</a> <a href="directory.html">Library</a> <a href="planner.html">Planner</a> <a href="admin.html">Add / manage</a></nav>
   </header>
   <main>
-    <h1>Peptides</h1>
+    <section class="card" style="padding:20px;margin-bottom:24px"><p class="muted">V4 DEVELOPMENT PREVIEW</p><h1 style="margin-top:0">JA Research</h1><p>Product tracking, batch reports and research reference tools.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="research.html">Calculator &amp; syringe</a><a class="btn secondary" href="directory.html">Research directory</a><a class="btn secondary" href="planner.html">Research planner</a></div><p class="muted">105 compound entries · 26 protocol records · 13 provisional vial references. Research information is not medical advice.</p></section><h2>Product tracker</h2>
     <p class="muted" id="count">Loading…</p>
     <input class="search" id="q" type="search" placeholder="Search by name, seller, batch or QR code…">
     <div class="grid" id="list"></div>

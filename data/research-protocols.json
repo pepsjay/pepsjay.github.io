@@ -1,0 +1,423 @@
+[
+  {
+    "id": 1,
+    "title": "Hunter Williams personal stack",
+    "expert": "Hunter Williams",
+    "goal": "Healing & Recovery",
+    "level": "Intermediate",
+    "confidence": "Partial",
+    "compounds": [
+      "Ipamorelin",
+      "Tesamorelin",
+      "BPC-157",
+      "TB-500",
+      "Thymosin Alpha 1"
+    ],
+    "reportedDuration": "8 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 2,
+    "title": "Wolverine Stack",
+    "expert": "Ben Greenfield",
+    "goal": "Healing & Recovery",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "BPC-157",
+      "TB-500",
+      "Ipamorelin",
+      "Tesamorelin",
+      "GHK-Cu"
+    ],
+    "reportedDuration": "12 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 3,
+    "title": "GLOW Protocol",
+    "expert": "Jay Campbell",
+    "goal": "Healing & Recovery",
+    "level": "Beginner",
+    "confidence": "Reviewed",
+    "compounds": [
+      "GHK-Cu",
+      "BPC-157",
+      "TB-500"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 4,
+    "title": "Immune Modulation",
+    "expert": "Kent Holtorf",
+    "goal": "Healing & Recovery",
+    "level": "Intermediate",
+    "confidence": "Reviewed",
+    "compounds": [
+      "Thymosin Alpha 1",
+      "BPC-157",
+      "Epithalon"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 5,
+    "title": "Healing Stack",
+    "expert": "Community",
+    "goal": "Healing & Recovery",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "BPC-157",
+      "TB-500"
+    ],
+    "reportedDuration": "8 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 6,
+    "title": "GH Secretagogue Bedtime Stack",
+    "expert": "Craig Koniver",
+    "goal": "Healing & Recovery",
+    "level": "Intermediate",
+    "confidence": "Reviewed",
+    "compounds": [
+      "BPC-157",
+      "Ipamorelin",
+      "Tesamorelin"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 7,
+    "title": "Anti-Aging Stack",
+    "expert": "JF Tremblay",
+    "goal": "Anti-Aging",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "Epithalon",
+      "BPC-157"
+    ],
+    "reportedDuration": "25 days",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 8,
+    "title": "BPC-157 Knee Chart Review",
+    "expert": "Edwin Lee",
+    "goal": "Healing & Recovery",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "BPC-157"
+    ],
+    "reportedDuration": "Single procedure",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 9,
+    "title": "Recovery Protocol",
+    "expert": "Andrew Huberman",
+    "goal": "Healing & Recovery",
+    "level": "Intermediate",
+    "confidence": "Partial",
+    "compounds": [
+      "BPC-157"
+    ],
+    "reportedDuration": "8 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 10,
+    "title": "Conservative Healing",
+    "expert": "Community",
+    "goal": "Healing & Recovery",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "BPC-157"
+    ],
+    "reportedDuration": "6 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 11,
+    "title": "12-Week Transformation",
+    "expert": "Tony Huge",
+    "goal": "Healing & Recovery",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "GHRP-6",
+      "CJC-1295 No DAC",
+      "Ipamorelin",
+      "GHRP-2",
+      "AOD-9604",
+      "TB-500"
+    ],
+    "reportedDuration": "12 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 12,
+    "title": "30-Day Longevity Stack",
+    "expert": "Ben Pakulski",
+    "goal": "Anti-Aging",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "SS-31",
+      "Epithalon",
+      "Thymosin Alpha 1",
+      "FOXO4-DRI"
+    ],
+    "reportedDuration": "30 days",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 13,
+    "title": "Never Get Sick Stack",
+    "expert": "Ben Greenfield",
+    "goal": "Healing & Recovery",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "TB-500",
+      "Thymalin",
+      "LL-37"
+    ],
+    "reportedDuration": "90 days",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 14,
+    "title": "Longevity Protocol",
+    "expert": "Edwin Lee",
+    "goal": "Anti-Aging",
+    "level": "Intermediate",
+    "confidence": "Reviewed",
+    "compounds": [
+      "Epithalon",
+      "Thymosin Alpha 1"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 15,
+    "title": "Thymus Rejuvenation",
+    "expert": "Bryan Johnson",
+    "goal": "Anti-Aging",
+    "level": "Advanced",
+    "confidence": "Partial",
+    "compounds": [
+      "Epithalon",
+      "Thymosin Alpha 1"
+    ],
+    "reportedDuration": "5 days",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 16,
+    "title": "TB-500 Loading and Maintenance",
+    "expert": "Community",
+    "goal": "Healing & Recovery",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "TB-500"
+    ],
+    "reportedDuration": "8 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 17,
+    "title": "Beginner GH Stack",
+    "expert": "Jay Campbell",
+    "goal": "Muscle Growth",
+    "level": "Beginner",
+    "confidence": "Reviewed",
+    "compounds": [
+      "CJC-1295 No DAC",
+      "Ipamorelin"
+    ],
+    "reportedDuration": "8 weeks",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 18,
+    "title": "GLP-1 Clinical Perspective",
+    "expert": "Peter Attia",
+    "goal": "Weight Loss",
+    "level": "Beginner",
+    "confidence": "Partial",
+    "compounds": [
+      "Semaglutide",
+      "Tirzepatide"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 19,
+    "title": "GH Replication Stack",
+    "expert": "Derek (MPMD)",
+    "goal": "Muscle Growth",
+    "level": "Advanced",
+    "confidence": "Reviewed",
+    "compounds": [
+      "CJC-1295 DAC",
+      "MK-677"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 20,
+    "title": "Semaglutide Microdose",
+    "expert": "Tyna Moore",
+    "goal": "Weight Loss",
+    "level": "Beginner",
+    "confidence": "Partial",
+    "compounds": [
+      "Semaglutide"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": true
+  },
+  {
+    "id": 21,
+    "title": "Semaglutide Titration",
+    "expert": "Product label reference",
+    "goal": "Weight Loss",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "Semaglutide"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 22,
+    "title": "Tirzepatide Microdose",
+    "expert": "Bryan Johnson",
+    "goal": "Weight Loss",
+    "level": "Advanced",
+    "confidence": "Partial",
+    "compounds": [
+      "Tirzepatide"
+    ],
+    "reportedDuration": "3 weeks",
+    "discontinued": true,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 23,
+    "title": "Tirzepatide Titration",
+    "expert": "Product label reference",
+    "goal": "Weight Loss",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "Tirzepatide"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 24,
+    "title": "Sermorelin Protocol",
+    "expert": "Andrew Huberman",
+    "goal": "Healing & Recovery",
+    "level": "Intermediate",
+    "confidence": "Partial",
+    "compounds": [
+      "Sermorelin"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": true,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 25,
+    "title": "Cerebrolysin Cognitive Protocol",
+    "expert": "Bryan Johnson",
+    "goal": "Healing & Recovery",
+    "level": "Advanced",
+    "confidence": "Partial",
+    "compounds": [
+      "Cerebrolysin"
+    ],
+    "reportedDuration": "110 days",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  },
+  {
+    "id": 26,
+    "title": "Retatrutide Titration",
+    "expert": "Clinical trial reference",
+    "goal": "Weight Loss",
+    "level": "Not listed",
+    "confidence": "Not listed",
+    "compounds": [
+      "Retatrutide"
+    ],
+    "reportedDuration": "Ongoing",
+    "discontinued": false,
+    "source": "https://www.peptideschedule.com/protocols",
+    "namedStack": false
+  }
+]

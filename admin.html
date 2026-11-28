@@ -11,12 +11,12 @@
 <body>
   <header>
     <a href="./">Peptide Tracker</a>
-    <nav><a href="./">View site</a></nav>
+    <nav><a href="./">View site</a> <a href="research-admin.html">Research database admin</a></nav>
   </header>
-  <main>
+  <main><p class="card" style="padding:12px">V4 preview: tracker writes are restricted to the development branch. Existing production data is not modified.</p>
     <details class="card no-print" id="settingsBox">
       <summary>⚙️ Connection settings (one-time setup on each device)</summary>
-      <p class="muted">These are saved only in this browser. The token lets this page save files to your GitHub repo.</p>
+      <p class="muted">These are saved for this browser session only. The token lets this page save files to your GitHub repo.</p>
       <div class="row">
         <div><label>GitHub username</label><input id="s_owner" placeholder="yourname"></div>
         <div><label>Repository name</label><input id="s_repo" placeholder="peptide-tracker"></div>

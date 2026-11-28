@@ -1,7 +1,7 @@
 // Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
 const $ = id => document.getElementById(id);
-const KEY = 'peptideTrackerSettings';
-let S = JSON.parse(localStorage.getItem(KEY) || '{}');
+const KEY = 'jaV4TrackerPreviewSettings';
+let S = JSON.parse(sessionStorage.getItem(KEY) || '{}');
 let current = [];        // peptide list as last loaded from GitHub
 let editing = null;      // entry being edited, or null
 
@@ -22,7 +22,7 @@ function fillSettings() {
   const onPages = !!m;
   $('s_owner').value = S.owner || guessOwner || 'pepsjay';
   $('s_repo').value = S.repo || guessRepo || 'pepsjay.github.io';
-  $('s_branch').value = S.branch || 'main';
+  $('s_branch').value = 'ja-research-v4'; $('s_branch').readOnly = true;
   $('s_base').value = S.base || (onPages ? guessBase($('s_owner').value, $('s_repo').value) : location.origin + '/');
   $('s_token').value = S.token || '';
   if (!S.token) $('settingsBox').open = true;
@@ -31,7 +31,7 @@ function readSettings() {
   S = {
     owner: $('s_owner').value.trim(),
     repo: $('s_repo').value.trim(),
-    branch: $('s_branch').value.trim() || 'main',
+    branch: 'ja-research-v4',
     token: $('s_token').value.trim(),
     base: $('s_base').value.trim(),
   };
@@ -44,7 +44,7 @@ function readSettings() {
 }));
 $('saveSettings').onclick = () => {
   readSettings();
-  localStorage.setItem(KEY, JSON.stringify(S));
+  sessionStorage.setItem(KEY, JSON.stringify(S));
   status('settingsStatus', 'ok', 'Saved on this device.');
   refreshList();
 };

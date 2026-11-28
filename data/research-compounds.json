@@ -1,0 +1,919 @@
+{
+  "source": "https://www.peptideschedule.com/calculator/all",
+  "note": "Directory quantities are not verified vial formulations or preparation instructions. No default dose or solvent volume. Blends require component-specific calculations.",
+  "entries": [
+    {
+      "name": "Retatrutide",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0,
+        10.0,
+        15.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Tirzepatide",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0,
+        10.0,
+        15.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Cagrilintide",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "AOD-9604",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Semaglutide",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "5-Amino-1MQ",
+      "category": "Weight loss",
+      "listedSizes": [
+        50.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Mazdutide",
+      "category": "Weight loss",
+      "listedSizes": [
+        100.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Setmelanotide",
+      "category": "Weight loss",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Tesofensine",
+      "category": "Weight loss",
+      "listedSizes": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Survodutide",
+      "category": "Weight loss",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Adipotide (FTPP)",
+      "category": "Weight loss",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "HGH 191AA",
+      "category": "Growth hormone",
+      "listedSizes": [
+        3.3,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "HGH (Somatropin)",
+      "category": "Growth hormone",
+      "listedSizes": [
+        10.0,
+        30.0,
+        36.0
+      ],
+      "unit": "IU"
+    },
+    {
+      "name": "PEG-MGF",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "ACE-031",
+      "category": "Growth hormone",
+      "listedSizes": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Tesamorelin",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "CJC-1295 (No DAC)",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Ipamorelin",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Sermorelin",
+      "category": "Growth hormone",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "CJC-1295 (DAC)",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "GHRP-6",
+      "category": "Growth hormone",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "GHRP-2",
+      "category": "Growth hormone",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "MGF",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "IGF-1 DES",
+      "category": "Growth hormone",
+      "listedSizes": [
+        0.1,
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Follistatin-344",
+      "category": "Growth hormone",
+      "listedSizes": [
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Hexarelin",
+      "category": "Growth hormone",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "BPC-157",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Dermorphin",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        1.0,
+        2.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "ARA-290",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "TB-500",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        2.0,
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Thymosin Beta-4",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "B7-33",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Apelin-12",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Endomorphin-1 & Endomorphin-2",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        1.0,
+        2.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Cartalax",
+      "category": "Healing & recovery",
+      "listedSizes": [
+        20.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "AHK-Cu",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "GHK-Cu",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0,
+        50.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "NAD+",
+      "category": "Anti-aging",
+      "listedSizes": [
+        500.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "SS-31 (Elamipretide)",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0,
+        10.0,
+        40.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Glutathione",
+      "category": "Anti-aging",
+      "listedSizes": [
+        1500.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Argireline",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "IGF-1 LR3",
+      "category": "Anti-aging",
+      "listedSizes": [
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Matrixyl",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Epithalon",
+      "category": "Anti-aging",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Humanin",
+      "category": "Anti-aging",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "FOXO4-DRI",
+      "category": "Anti-aging",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "MOTS-c",
+      "category": "Metabolic",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "SLU-PP-332",
+      "category": "Metabolic",
+      "listedSizes": [
+        10.0,
+        25.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "BAM-15",
+      "category": "Metabolic",
+      "listedSizes": [
+        250.0,
+        500.0,
+        1000.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "L-Carnitine",
+      "category": "Metabolic",
+      "listedSizes": [
+        1000.0,
+        5000.0,
+        15000.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Glucagon",
+      "category": "Metabolic",
+      "listedSizes": [
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Octreotide",
+      "category": "Metabolic",
+      "listedSizes": [
+        0.05,
+        0.1,
+        0.5,
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "AICAR",
+      "category": "Metabolic",
+      "listedSizes": [
+        50.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Lanreotide",
+      "category": "Metabolic",
+      "listedSizes": [
+        60.0,
+        90.0,
+        120.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Ghrelin",
+      "category": "Metabolic",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Amylin (IAPP)",
+      "category": "Metabolic",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Neuropeptide Y",
+      "category": "Metabolic",
+      "listedSizes": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "DSIP",
+      "category": "Sleep",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Orexin",
+      "category": "Sleep",
+      "listedSizes": [
+        0.5,
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "KPV",
+      "category": "Immune",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Thymosin Alpha 1",
+      "category": "Immune",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Alpha-MSH",
+      "category": "Immune",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "VIP",
+      "category": "Immune",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Substance P",
+      "category": "Immune",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "LL-37",
+      "category": "Immune",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Romiplostim",
+      "category": "Immune",
+      "listedSizes": [
+        0.25,
+        0.5
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "ACTH (Cosyntropin)",
+      "category": "Immune",
+      "listedSizes": [
+        0.25,
+        1.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Thymalin",
+      "category": "Immune",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Enfuvirtide",
+      "category": "Immune",
+      "listedSizes": [
+        108.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Eptifibatide",
+      "category": "Immune",
+      "listedSizes": [
+        20.0,
+        75.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "PNC-27",
+      "category": "Immune",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Bradykinin",
+      "category": "Immune",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Defensin (HNP-1)",
+      "category": "Immune",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Thymulin",
+      "category": "Immune",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Lactoferricin B",
+      "category": "Immune",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Bonomarlot",
+      "category": "Immune",
+      "listedSizes": [
+        20.0,
+        60.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Bromantane",
+      "category": "Cognitive",
+      "listedSizes": [
+        100.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Dihexa",
+      "category": "Cognitive",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Semax",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Cortagen",
+      "category": "Cognitive",
+      "listedSizes": [
+        10.0,
+        20.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Omberacetam (Noopept)",
+      "category": "Cognitive",
+      "listedSizes": [
+        10.0,
+        30.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Selank",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "P21",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "FGL",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Beta-Endorphin",
+      "category": "Cognitive",
+      "listedSizes": [
+        1.0,
+        2.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Cortexin",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "MIF-1",
+      "category": "Cognitive",
+      "listedSizes": [
+        10.0,
+        50.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Pinealon",
+      "category": "Cognitive",
+      "listedSizes": [
+        20.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "NA-Semax Amidate",
+      "category": "Cognitive",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "PE-22-28",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "DNSP-11",
+      "category": "Cognitive",
+      "listedSizes": [
+        5.0,
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Kisspeptin-10",
+      "category": "Sexual health",
+      "listedSizes": [
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Melanotan II",
+      "category": "Sexual health",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "HCG",
+      "category": "Sexual health",
+      "listedSizes": [
+        5000.0,
+        10000.0
+      ],
+      "unit": "IU"
+    },
+    {
+      "name": "TRT",
+      "category": "Sexual health",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Leuprolide",
+      "category": "Sexual health",
+      "listedSizes": [
+        5.0,
+        7.5,
+        11.25,
+        22.5,
+        30.0,
+        45.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "PT-141",
+      "category": "Sexual health",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Oxytocin",
+      "category": "Sexual health",
+      "listedSizes": [
+        1.0,
+        5.0
+      ],
+      "unit": "IU"
+    },
+    {
+      "name": "Gonadorelin",
+      "category": "Sexual health",
+      "listedSizes": [
+        2.0,
+        5.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Melanotan I",
+      "category": "Sexual health",
+      "listedSizes": [
+        10.0
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "Triptorelin",
+      "category": "Sexual health",
+      "listedSizes": [
+        0.1
+      ],
+      "unit": "mg"
+    },
+    {
+      "name": "CJC-1295 + Ipamorelin",
+      "category": "Blends",
+      "listedSizes": [],
+      "unit": "mg"
+    },
+    {
+      "name": "Wolverine Stack",
+      "category": "Blends",
+      "listedSizes": [],
+      "unit": "mg"
+    },
+    {
+      "name": "GLOW Blend",
+      "category": "Blends",
+      "listedSizes": [],
+      "unit": "mg"
+    },
+    {
+      "name": "KLOW Blend",
+      "category": "Blends",
+      "listedSizes": [],
+      "unit": "mg"
+    }
+  ]
+}
