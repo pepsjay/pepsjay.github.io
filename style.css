@@ -87,3 +87,5 @@ h2.group .muted { font-weight: 400; }
 
 /* Optional metallic collar picker */
 .collar-control{margin:14px 0 20px}.collar-control [hidden]{display:none!important}.collar-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:12px;max-width:620px;padding:10px 2px}.collar-control .custom-cap-label{display:flex;align-items:center;gap:12px;margin:8px 0}.collar-control .custom-cap-label input{width:54px;padding:3px}.collar-control #collarOptions{margin-top:10px}.collar-control #collarToggle{font-size:14px}
+
+.pj-header nav>.pj-home{color:white;margin:0;opacity:1;font-size:16px;white-space:nowrap;flex:none;text-decoration:none}.pj-header nav>.pj-home:hover{text-decoration:underline;text-underline-offset:7px}@media(max-width:720px){.pj-header nav>.pj-home{min-height:44px;display:flex;align-items:center;font-size:14px}}
