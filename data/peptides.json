@@ -136,5 +136,33 @@
       "images/klow-80mg-mrk6v-1-mx0mrk6v.jpg"
     ],
     "created": "2026-11-28T16:34:29.528Z"
+  },
+  {
+    "id": "bpc157-10mg-rmo75",
+    "name": "BPC—157 10mg",
+    "code": "qdr6",
+    "seller": "Aavant",
+    "sellerLink": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerWebsite": "https://aavant.net/B10/",
+    "sellerContact": "https://t.me/+KWEzexub1SwwNDFh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "4.0 EU/Vial",
+    "batch": "967292-000003",
+    "capColor": "#fa8072",
+    "collarColor": "#40e0d0",
+    "mass": "13",
+    "purity": "99.8",
+    "pricePaid": "50.00",
+    "vialCount": "10",
+    "reportUrl": "https://verify.janoshik.com/tests/241613_L6TVEHWLC3NS",
+    "reportFile": "reports/bpc157-10mg-rmo75-report1-mx0rmo75.png",
+    "reportUrl2": "https://verify.janoshik.com/tests/241366_YAGGEAYQX4DZ",
+    "reportFile2": "reports/bpc157-10mg-rmo75-report2-mx0rmo75.png",
+    "reportUrl3": "",
+    "reportFile3": "",
+    "images": [],
+    "created": "2026-11-28T18:50:37.730Z"
   }
 ]
