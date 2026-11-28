@@ -1,6 +1,6 @@
 // Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
 const $ = id => document.getElementById(id);
-const KEY = 'pepperFormPreviewSettings';
+const KEY = 'pepperProductionSettings';
 let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
 let current = [];        // peptide list as last loaded from GitHub
 let editing = null;      // entry being edited, or null
@@ -22,7 +22,7 @@ function fillSettings() {
   const onPages = !!m;
   $('s_owner').value = S.owner || guessOwner || 'pepsjay';
   $('s_repo').value = S.repo || guessRepo || 'pepsjay.github.io';
-  $('s_branch').value = 'pepper-form-preview'; $('s_branch').readOnly = true;
+  $('s_branch').value = 'main'; $('s_branch').readOnly = true;
   $('s_base').value = S.base || (onPages ? guessBase($('s_owner').value, $('s_repo').value) : location.origin + '/');
   $('s_token').value = S.token || '';
   if (!S.token) $('settingsBox').open = true;
@@ -31,7 +31,7 @@ function readSettings() {
   S = {
     owner: $('s_owner').value.trim(),
     repo: $('s_repo').value.trim(),
-    branch: 'pepper-form-preview',
+    branch: 'main',
     token: $('s_token').value.trim(),
     base: $('s_base').value.trim(),
   };

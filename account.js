@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),base="https://dsgwmhurihhjmprlofdy.supabase.co",key="sb_publishable_Ao3s4XucmE57E0iFGUUucg_ZZDMtYIH",storage='pj-private-session-preview';
+const $=id=>document.getElementById(id),base="https://dsgwmhurihhjmprlofdy.supabase.co",key="sb_publishable_Ao3s4XucmE57E0iFGUUucg_ZZDMtYIH",storage='pj-private-session';
 $('brandShield').src=pepperShield;
 let session=null,master=[],rows=[],member=null,busy=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
