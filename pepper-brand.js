@@ -20,5 +20,5 @@ function pepperVial(p={}) {
   font=Math.min(100,Math.max(24,Math.floor(455*100/Math.max(width,1))));
   const fit=width*font/100>455?' textLength="455" lengthAdjust="spacingAndGlyphs"':'';
   const lettering=originalName?'':`<text x="558" y="960" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${font}" fill="#090909"${fit}>${escape(name)}</text>`;
-  return `<svg viewBox="0 0 1122 1402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escape(name)} — 3 mL vial" preserveAspectRatio="xMidYMid meet"><image href="${photo}" x="0" y="0" width="1122" height="1402"/>${capOverlay}${collarOverlay}${lettering}</svg>`;
+  return `<svg viewBox="0 0 1122 1402" xmlns="http://www.w3.org/2000/svg" role="img" data-cap="${cap}" aria-label="${escape(name)} — 3 mL vial" preserveAspectRatio="xMidYMid meet"><image href="${photo}" x="0" y="0" width="1122" height="1402"/>${capOverlay}${collarOverlay}${lettering}</svg>`;
 }

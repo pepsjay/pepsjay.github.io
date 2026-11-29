@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <!-- Platform icons identify third-party services; no affiliation is implied. WhatsApp and Telegram artwork via Wikimedia Commons. Threema app icon by Threema GmbH, SVG conversion via Wikimedia Commons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Discord icon via Simple Icons, in brand color. Zeko icon via zeko.chat. -->
-<link rel="stylesheet" href="design-system.css?v=header6"><script src="design-system.js?v=header6"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151618"><link rel="apple-touch-icon" href="app-icon.svg"></head>
+<link rel="stylesheet" href="design-system.css?v=header6"><script src="design-system.js?v=header6"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151618"><link rel="apple-touch-icon" href="app-icon.svg"><link rel="stylesheet" href="premium-motion.css?v=1"></head>
 <body>
   <header class="pj-header"><a class="pj-brand" href="./"><img id="brandShield" alt="" width="72" height="80"><span>PEPPER JAY<small>RESEARCH</small></span></a><nav><a class="pj-home" href="./#home">Home</a><details class="pj-nav"><summary>Inventory ▾</summary><div><a href="./#inventory">Inventory</a><a href="admin.html">Manage / Edit</a></div></details><details class="pj-nav"><summary>Calculator ▾</summary><div><a href="./#dose">Peptide Dose</a><a href="./#converter">Unit Converter</a></div></details><a data-personal-inventory="true" href="account.html">My Inventory</a><a class="pj-sign-in" href="account.html">Sign-In</a></nav></header>
   <main>
@@ -18,14 +18,14 @@
       <summary>⚙️ Connection settings (one-time setup on each device)</summary>
       <p class="muted">These are saved only for this browser session. The token lets this page save files to your GitHub repo.</p>
       <div class="row">
-        <div><label>GitHub username</label><input id="s_owner" placeholder="yourname"></div>
-        <div><label>Repository name</label><input id="s_repo" placeholder="peptide-tracker"></div>
+        <div><label for="s_owner">GitHub username</label><input id="s_owner" placeholder="yourname"></div>
+        <div><label for="s_repo">Repository name</label><input id="s_repo" placeholder="peptide-tracker"></div>
       </div>
       <div class="row">
-        <div><label>Branch</label><input id="s_branch" placeholder="main"></div>
-        <div><label>Site URL <span class="hint">(for QR codes; auto-filled)</span></label><input id="s_base" placeholder="https://yourname.github.io/peptide-tracker/"></div>
+        <div><label for="s_branch">Branch</label><input id="s_branch" placeholder="main"></div>
+        <div><label for="s_base">Site URL <span class="hint">(for QR codes; auto-filled)</span></label><input id="s_base" placeholder="https://yourname.github.io/peptide-tracker/"></div>
       </div>
-      <label>GitHub access token <span class="hint">(fine-grained, Contents: read &amp; write, this repo only)</span></label>
+      <label for="s_token">GitHub access token <span class="hint">(fine-grained, Contents: read &amp; write, this repo only)</span></label>
       <input id="s_token" type="password" placeholder="github_pat_…" autocomplete="off">
       <p style="margin-top:14px">
         <button class="btn" id="saveSettings">Save settings</button>
@@ -50,22 +50,22 @@
         <div class="cap-preview" id="capPreview"></div>
       </div>
       <input type="hidden" id="f_cap"><div class="collar-control"><label>Metallic collar <span class="hint" id="collarName">(Silver)</span></label><button type="button" class="btn secondary" id="collarToggle" aria-expanded="false" aria-controls="collarOptions">Change collar color</button><div id="collarOptions" hidden><p class="hint">Choose a metallic tint. The original silver finish is the default.</p><div id="collarSwatches" class="collar-swatches"></div><label class="custom-cap-label">Custom collar color <input type="color" id="collarCustom" value="#b87333"></label><button type="button" class="btn secondary small" id="collarReset">Restore original silver</button></div><input type="hidden" id="f_collar" value=""></div>
-      <label>Batch No. <span class="hint">· Private</span></label>
+      <label for="f_batch">Batch No. <span class="hint">· Private</span></label>
       <input id="f_batch" placeholder="e.g., BPC-2411-07">
       <div class="row">
-        <div><label>Mass</label><input id="f_mass" placeholder="e.g., 10 mg"></div>
-        <div><label>Purity (%)</label><input id="f_purity" type="number" step="0.01" min="0" max="100" placeholder="e.g., 99.2"></div>
+        <div><label for="f_mass">Mass</label><input id="f_mass" placeholder="e.g., 10 mg"></div>
+        <div><label for="f_purity">Purity (%)</label><input id="f_purity" type="number" step="0.01" min="0" max="100" placeholder="e.g., 99.2"></div>
       </div>
       <label for="f_endotoxin">Endotoxin</label><input id="f_endotoxin" placeholder="Reported result and unit (e.g., EU/mg, EU/vial)"><p class="hint">Record the laboratory result exactly as reported; leave blank if unavailable.</p></section><section class="form-section"><div class="eyebrow">04 · Personal inventory</div><h2>Inventory details</h2><div class="row">
-        <div><label>Price paid ($) <span class="hint">(total for the order)</span></label><input id="f_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="e.g., 120.00"></div>
-        <div><label>Number of vials</label><input id="f_vials" type="number" step="1" min="1" inputmode="numeric" value="10"></div>
+        <div><label for="f_price">Price paid ($) <span class="hint">(total for the order)</span></label><input id="f_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="e.g., 120.00"></div>
+        <div><label for="f_vials">Number of vials</label><input id="f_vials" type="number" step="1" min="1" inputmode="numeric" value="10"></div>
       </div>
       <p class="hint" id="perVial" style="margin:4px 0 0"></p>
       </section><section class="form-section"><div class="eyebrow">05 · Analytical documentation</div><h2>Lab COAs</h2><p class="hint"><a href="account.html?return=admin.html">Sign in to manage private reports</a> before saving.</p><p class="hint">Add an online link, a PDF or image record, or both for each Lab COA. All fields are optional. Reports are private and require an authorized member login.</p><div class="report-group"><div class="eyebrow">Report 01</div><label for="f_report">Lab COA 1</label><input id="f_report" type="url" placeholder="https://…"><label for="f_reportFile">Lab COA 1 upload</label><div id="curFile" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div>
 <div class="report-group"><div class="eyebrow">Report 02</div><label for="f_report2">Lab COA 2</label><input id="f_report2" type="url" placeholder="https://…"><label for="f_reportFile2">Lab COA 2 upload</label><div id="curFile2" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile2" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div>
 <div class="report-group"><div class="eyebrow">Report 03</div><label for="f_report3">Lab COA 3</label><input id="f_report3" type="url" placeholder="https://…"><label for="f_reportFile3">Lab COA 3 upload</label><div id="curFile3" class="hint report-current"></div><div class="report-upload"><input id="f_reportFile3" type="file" accept="application/pdf,image/*"><p class="hint">PDF or image · one file · up to 25 MB</p></div></div></section><section class="form-section"><div class="eyebrow">06 · Attachments</div><h2>Peptide photographs</h2><div class="row">
-        <div><label>Image 1</label><input id="f_img1" type="file" accept="image/*"></div>
-        <div><label>Image 2</label><input id="f_img2" type="file" accept="image/*"></div>
+        <div><label for="f_img1">Image 1</label><input id="f_img1" type="file" accept="image/*"></div>
+        <div><label for="f_img2">Image 2</label><input id="f_img2" type="file" accept="image/*"></div>
       </div>
       <p class="hint" id="editHint" style="display:none">Leave an image or report file empty to keep the current one.</p>
       </section><p style="margin-top:18px">
@@ -95,5 +95,5 @@
   <script src="pepper-brand.js"></script>
   <script src="app.js"></script>
   <script>document.getElementById("brandShield").src=pepperShield;</script><script src="private-reports.js?v=security7"></script><script src="admin.js?v=coa1"></script>
-<script src="navigation.js"></script><script src="profile-nav.js?v=header6"></script></body>
+<script src="navigation.js"></script><script src="profile-nav.js?v=header6"></script><script src="premium-motion.js?v=1"></script></body>
 </html>
