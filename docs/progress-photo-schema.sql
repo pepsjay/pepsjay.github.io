@@ -1,0 +1,13 @@
+begin;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values ('pj-progress-photos','pj-progress-photos',false,2097152,array['image/jpeg']);
+create table public.pj_progress_photos(id uuid primary key,user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,day date not null check(day<=current_date+1),pose text not null check(pose in ('Front','Side','Back','Other')),weight numeric check(weight>0),unit text not null check(unit in ('lb','kg')),notes text not null default '' check(length(notes)<=1000),created_at timestamptz default now());
+alter table public.pj_progress_photos enable row level security;
+revoke all on public.pj_progress_photos from public,anon,authenticated;
+grant select,insert,delete on public.pj_progress_photos to authenticated;
+create policy photo_metadata_owner on public.pj_progress_photos for all to authenticated using(user_id=(select auth.uid()) and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false)) with check(user_id=(select auth.uid()) and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false));
+create index on public.pj_progress_photos(user_id,day);
+create policy pj_photo_boundary on storage.objects as restrictive for all to public using(bucket_id<>'pj-progress-photos' or ((storage.foldername(name))[1]=(select auth.uid())::text and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false))) with check(bucket_id<>'pj-progress-photos' or ((storage.foldername(name))[1]=(select auth.uid())::text and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false)));
+create policy pj_photo_read on storage.objects for select to authenticated using(bucket_id='pj-progress-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy pj_photo_insert on storage.objects for insert to authenticated with check(bucket_id='pj-progress-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy pj_photo_delete on storage.objects for delete to authenticated using(bucket_id='pj-progress-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+commit;
