@@ -74,7 +74,7 @@
       out.innerHTML = `
         <a href="./#inventory">← Back to inventory</a><div class="compact-heading"><div class="eyebrow">Batch details</div><h1>${esc(p.name)}</h1><p class="muted" id="privateSellerHeader">🔒 Sign in to view seller</p></div><div class="compact-body"><div class="detail-vial">${vialSvg(p)}</div><div class="detail-stats">${[["Batch No.","🔒 Sign in to view"],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b${k==="Batch No."?' id="privateBatchStat"':""}>${esc(v||"—")}</b></div>`).join("")}</div></div><a class="btn" href="account.html?add=${encodeURIComponent(p.id)}">＋ Add to my Inventory</a>
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
-        <details class="compact-section" open><summary>Analytical testing</summary><dl class="facts"><dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Testing reports</dt><dd id="privateReportArea"><p class="muted">Checking access…</p></dd></dl></details><details class="compact-section"><summary>Manufacturer &amp; contact</summary><dl class="facts">
+        <details class="compact-section" open><summary>Analytical testing</summary><dl class="facts"><dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Lab COAs</dt><dd id="privateReportArea"><p class="muted">Checking access…</p></dd></dl></details><details class="compact-section"><summary>Manufacturer &amp; contact</summary><dl class="facts">
           <dt>Manufacturer / seller</dt><dd id="privateSellerName">🔒 Sign in to view</dd>
           <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
           </dl></details><details class="compact-section"><summary>Purchase &amp; batch information</summary><dl class="facts"><dt>Batch No.</dt><dd id="privateBatchNumber">🔒 Sign in to view</dd>
@@ -106,12 +106,12 @@
     async function showPrivateReports(p) {
       const area=document.getElementById('privateReportArea');if(!area)return;
       const status=document.getElementById('privateReportStatus');
-      const locked=()=>{area.innerHTML=[1,2,3].map(n=>'<div class="report-lock-row"><span>Testing Report '+n+'</span><div><button class="btn small secondary" disabled>🔒 Online report '+n+'</button> <button class="btn small secondary" disabled>🔒 View record '+n+'</button></div></div>').join('')+'<p class="muted">Sign in to access analytical documentation.</p><a class="btn small" href="'+esc(PJReports.signInHref())+'">Sign-In</a>';};
+      const locked=()=>{area.innerHTML=[1,2,3].map(n=>'<div class="report-lock-row"><span>Lab COA '+n+'</span><div><button class="btn small secondary" disabled>🔒 Lab COA link '+n+'</button> <button class="btn small secondary" disabled>🔒 View uploaded Lab COA '+n+'</button></div></div>').join('')+'<p class="muted">Sign in to access analytical documentation.</p><a class="btn small" href="'+esc(PJReports.signInHref())+'">Sign-In</a>';};
       locked();
       try{
         const reports=await PJReports.get(p.id);
         if(!PJReports.hasSession())return;
-        area.innerHTML=[1,2,3].map(n=>{const r=reports.find(x=>x.report_number===n);return '<div class="report-lock-row"><span>Testing Report '+n+'</span><div>'+(r?.online_url?'<button type="button" class="btn small secondary" data-report="'+n+'" data-kind="link">Online report '+n+'</button> ':'')+(r?.storage_path?'<button type="button" class="btn small" data-report="'+n+'" data-kind="file">View record '+n+'</button>':'')+(!r?.online_url&&!r?.storage_path?'—':'')+'</div></div>'}).join('');
+        area.innerHTML=[1,2,3].map(n=>{const r=reports.find(x=>x.report_number===n);return '<div class="report-lock-row"><span>Lab COA '+n+'</span><div>'+(r?.online_url?'<button type="button" class="btn small secondary" data-report="'+n+'" data-kind="link">Lab COA link '+n+'</button> ':'')+(r?.storage_path?'<button type="button" class="btn small" data-report="'+n+'" data-kind="file">View uploaded Lab COA '+n+'</button>':'')+(!r?.online_url&&!r?.storage_path?'—':'')+'</div></div>'}).join('');
         area.onclick=async e=>{const button=e.target.closest('button[data-report]');if(!button)return;try{await PJReports.open(p.id,+button.dataset.report,button.dataset.kind);status.textContent='';}catch(err){status.textContent=err.message;if(!PJReports.hasSession())locked()}};
       }catch{locked()}
       window.addEventListener('pageshow',e=>{if(e.persisted){if(!PJReports.hasSession())locked();else showPrivateReports(p)}},{once:true});
