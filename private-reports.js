@@ -42,5 +42,5 @@ const PJReports=(()=>{
  async function seller(id){await member();const rows=await request('/rest/v1/pj_seller_details?select=seller_name,seller_website,seller_contact,batch_number&peptide_id=eq.'+encodeURIComponent(id));return rows[0]||{seller_name:'',seller_website:'',seller_contact:'',batch_number:''}}
  async function sellerNames(){await member();const rows=await request('/rest/v1/pj_seller_details?select=peptide_id,seller_name');return Object.fromEntries(rows.map(r=>[r.peptide_id,r.seller_name]));}
  async function batchNumbers(){await member();const rows=await request('/rest/v1/pj_seller_details?select=peptide_id,batch_number');return Object.fromEntries(rows.map(r=>[r.peptide_id,r.batch_number]));}
- return {member,get,sign,admin,seller,sellerNames,batchNumbers,signInHref,open,hasSession:()=>!!session()?.access_token};
+ return {request,member,get,sign,admin,seller,sellerNames,batchNumbers,signInHref,open,hasSession:()=>!!session()?.access_token};
 })();
