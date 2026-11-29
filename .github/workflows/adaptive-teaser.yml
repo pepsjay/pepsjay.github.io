@@ -1,0 +1,39 @@
+name: Adaptive launch video
+on:
+  push:
+    branches: [feature/adaptive-launch-video]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  teaser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Encode lightweight preview
+        run: |
+          cat media/launch-v2/part-*.bin > /tmp/launch.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 3 -i /tmp/launch.mp4 -t 8 -an -vf 'scale=640:-2,fps=20' -c:v libx264 -pix_fmt yuv420p -b:v 350k -maxrate 400k -bufsize 400k -movflags +faststart media/launch-v2/teaser.mp4
+          test "$(wc -c < media/launch-v2/teaser.mp4)" -le 512000
+      - name: Save encoded preview on feature branch
+        if: github.ref == 'refs/heads/feature/adaptive-launch-video'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add media/launch-v2/teaser.mp4
+          if ! git diff --cached --quiet; then git commit -m "Add optimized eight-second cinematic preview"; git push origin HEAD:feature/adaptive-launch-video; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save @playwright/test @axe-core/playwright lighthouse
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/adaptive-launch.cjs
+      - run: node tests/premium-audit.cjs
+      - name: Lighthouse mobile
+        if: always()
+        run: |
+          python3 -m http.server 8080 > /tmp/pj-server.log 2>&1 &
+          sleep 2
+          export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
+          npx lighthouse http://localhost:8080/index.html --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility --output=json --output-path=./lighthouse-report.json --quiet
+          node -e "const r=require('./lighthouse-report.json'); console.log('Lighthouse',r.categories.performance.score,r.categories.accessibility.score); if(r.categories.performance.score<.9||r.categories.accessibility.score<.95)process.exit(1)"
