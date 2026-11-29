@@ -283,5 +283,41 @@
     ],
     "created": "2026-11-29T01:58:52.157Z",
     "updated": "2026-11-29T02:02:11.223Z"
+  },
+  {
+    "id": "mazdutide-12-8cq1t",
+    "name": "Mazdutide 12",
+    "code": "v2bw",
+    "sellerPlatforms": [
+      "E-Mail"
+    ],
+    "endotoxin": "",
+    "capColor": "#1e5bb8",
+    "collarColor": "#22252a",
+    "mass": "13.5",
+    "purity": "99.5",
+    "pricePaid": "",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/mazdutide-12-8cq1t-1-mx18cq1u.jpg"
+    ],
+    "created": "2026-11-29T02:38:50.217Z"
   }
 ]
