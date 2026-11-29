@@ -4,7 +4,7 @@
 - Add / manage entries: https://pepsjay.github.io/admin.html
 
 Each entry gets its own page and a short QR link like `https://pepsjay.github.io/?k3x9`.
-Public batch metadata lives in `data/peptides.json`; vial and ordinary photographs live in `images/`. Testing report URLs and files are now stored in Supabase in a member-restricted table and a private Storage bucket. The admin form requires member sign-in and a GitHub administrator token to manage reports.
+Public batch metadata lives in `data/peptides.json`; vial and ordinary photographs live in `images/`. Lab COA URLs and files are now stored in Supabase in a member-restricted table and a private Storage bucket. The admin form requires member sign-in and a GitHub administrator token to manage reports.
 
 ## Connecting the form (once per device)
 1. Make a fine-grained token: GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
