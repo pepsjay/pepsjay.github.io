@@ -16,7 +16,7 @@
   <main>
     <div class="card compact-detail" id="out"><p class="muted">Loading…</p></div>
     <details class="compact-section" id="qrSec" style="display:none;margin-top:16px"><summary>QR code &amp; labels</summary><div class="qr-box">
-      <h2 style="margin-top:0">QR code</h2>
+      
       <img id="qrPic" alt="QR code" style="width:200px;height:auto;image-rendering:pixelated">
       <p class="muted" style="margin:6px 0 12px">Press and hold the image to save it, or use the buttons.</p>
       <p>
@@ -24,7 +24,7 @@
         <button class="btn secondary" id="saveFull">Save full label</button>
       </p>
     </div>
-    </details><div class="card" id="others" style="display:none;margin-top:16px"></div>
+    </details><details class="compact-section" id="others" style="display:none;margin-top:16px"></details>
   </main>
   <script src="pepper-brand.js"></script>
   <script src="app.js"></script><script src="private-reports.js?v=security7"></script><script>document.getElementById("brandShield").src=pepperShield;</script>
@@ -143,7 +143,7 @@
         .sort((a, b) => (parseFloat(b.purity) || 0) - (parseFloat(a.purity) || 0));
       if (!others.length) return;
       const box = document.getElementById('others');
-      box.innerHTML = `<h2 style="margin-top:0">Other entries for ${esc(p.name)}</h2>
+      box.innerHTML = `<summary>Other available batches</summary><p class="muted">${esc(p.name)}</p>
         <table><tbody>${others.map(o => `
           <tr><td><a href="peptide.html?id=${encodeURIComponent(o.id)}"><b data-other-seller="${esc(o.id)}">🔒 Seller private</b></a><br>
             <span class="muted"><span data-other-batch="${esc(o.id)}">🔒 Batch private</span> · ${esc(o.mass)}</span></td>
