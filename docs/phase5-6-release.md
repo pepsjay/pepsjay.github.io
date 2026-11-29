@@ -1,0 +1,4 @@
+# Phase 5–6 release gates
+CSV: test quoted fields, CRLF, BOM, invalid dates, units, duplicates, account switching and failed requests. Current duplicate checks are client-side, not concurrency-safe. Direct inventory imports await lifecycle schema.
+PWA: manifest only, no service worker, no offline caching or push. Test iOS Safari and Android Chrome installation; add PNG icons if required.
+Account deletion: deploy pj-delete-account only after private photo bucket migration, verify password rejection, cross-account denial, storage cleanup and cascade deletion on disposable accounts. The shared Supabase project has ja_v4 tables with cascading foreign keys; confirm account deletion scope with owner before enabling. Check storage ownership across buckets and stale JWT access. Do not test with real user accounts. Document backup retention. No production activation until these gates pass.
