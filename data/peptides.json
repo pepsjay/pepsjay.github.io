@@ -246,5 +246,39 @@
       "images/bpc157-10mg-38c16-1-mx138c17.jpg"
     ],
     "created": "2026-11-29T00:15:27.410Z"
+  },
+  {
+    "id": "tirzepatide-30mg-6xeyh",
+    "name": "Tirzepatide 30mg",
+    "code": "q6sb",
+    "sellerPlatforms": [
+      "E-Mail"
+    ],
+    "endotoxin": "",
+    "capColor": "#f4f4f4",
+    "collarColor": "#b82032",
+    "mass": "",
+    "purity": "",
+    "pricePaid": "",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [],
+    "created": "2026-11-29T01:58:52.157Z"
   }
 ]
