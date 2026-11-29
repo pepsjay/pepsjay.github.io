@@ -152,5 +152,5 @@
       try{const [names,batches]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers()]);for(const el of box.querySelectorAll('[data-other-seller]'))el.textContent=names[el.dataset.otherSeller]||'—';for(const el of box.querySelectorAll('[data-other-batch]'))el.textContent=batches[el.dataset.otherBatch]?'Batch '+batches[el.dataset.otherBatch]:'—';}catch{}
     }
   </script>
-<script src="navigation.js"></script></body>
+<script src="navigation.js"></script><script src="profile-nav.js?v=1"></script></body>
 </html>
