@@ -210,5 +210,41 @@
         "file": false
       }
     ]
+  },
+  {
+    "id": "bpc157-10mg-38c16",
+    "name": "BPC—157 10mg",
+    "code": "46c3",
+    "sellerPlatforms": [
+      "E-Mail"
+    ],
+    "endotoxin": "",
+    "capColor": "#a7adb4",
+    "collarColor": "",
+    "mass": "11.05",
+    "purity": "99.7",
+    "pricePaid": "40",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/bpc157-10mg-38c16-1-mx138c17.jpg"
+    ],
+    "created": "2026-11-29T00:15:27.410Z"
   }
 ]
