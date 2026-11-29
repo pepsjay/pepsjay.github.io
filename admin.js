@@ -177,19 +177,19 @@ $('form').addEventListener('submit', async e => {
     const pendingReports = [];
     for (const n of [1,2,3]) {
       const s=n===1?'':String(n), url=$('f_report'+s).value.trim(), f=$('f_reportFile'+s).files[0];
-      if(url && !isWebLink(url)) throw Error('Testing Report '+n+' must be an HTTP or HTTPS link.');
+      if(url && !isWebLink(url)) throw Error('Lab COA '+n+' must be an HTTP or HTTPS link.');
       reportFields['reportUrl'+s]=url;
       reportFields['reportFile'+s]=editing && !$('f_removeFile'+s)?.checked ? (n===1?reportFileOf(editing):editing['reportFile'+s]||'') : '';
       if(f){
-        if(f.size>25*1024*1024)throw Error('Testing Report '+n+' exceeds 25 MB.');
+        if(f.size>25*1024*1024)throw Error('Lab COA '+n+' exceeds 25 MB.');
         const types={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/bmp':'bmp','image/tiff':'tiff','image/avif':'avif','image/heic':'heic','image/heif':'heif'};
         const ext=types[f.type];
-        if(!ext)throw Error('Testing Report '+n+': choose a PDF or supported image (JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC or HEIF).');
+        if(!ext)throw Error('Lab COA '+n+': choose a PDF or supported image (JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC or HEIF).');
         pendingReports.push({n,s,f,ext});
       }
     }
     for(const {n,s,f,ext} of pendingReports){
-      status('formStatus','info','Uploading Testing Report '+n+' Record…');
+      status('formStatus','info','Uploading Lab COA '+n+' upload…');
       const fd=new FormData();fd.append('peptide_id',id);fd.append('report_number',String(n));fd.append('file',f);reportFields['reportFile'+s]=(await PJReports.admin(S.token,fd)).storage_path;
     }
 
