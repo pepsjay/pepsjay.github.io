@@ -2,6 +2,8 @@ name: Adaptive launch video
 on:
   push:
     branches: [feature/adaptive-launch-video]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,11 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Encode lightweight preview
         run: |
           cat media/launch-v2/part-*.bin > /tmp/launch.mp4
           ffmpeg -hide_banner -loglevel error -y -ss 3 -i /tmp/launch.mp4 -t 8 -an -vf 'scale=640:-2,fps=20' -c:v libx264 -pix_fmt yuv420p -b:v 350k -maxrate 400k -bufsize 400k -movflags +faststart media/launch-v2/teaser.mp4
           test "$(wc -c < media/launch-v2/teaser.mp4)" -le 512000
+          wc -c media/launch-v2/teaser.mp4
+          ffprobe -v error -show_entries format=duration,size -of json media/launch-v2/teaser.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encoded-teaser
+          path: media/launch-v2/teaser.mp4
       - name: Save encoded preview on feature branch
         if: github.ref == 'refs/heads/feature/adaptive-launch-video'
         run: |
