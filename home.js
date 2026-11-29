@@ -7,16 +7,16 @@
  const reduce=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function say(message){status.textContent=message;status.hidden=!message}
  function setInert(on){
-   if(on){previousInert=[document.querySelector('header'),document.querySelector('footer'),document.querySelector('.launch-caption'),document.querySelector('.recent-section')].filter(Boolean).map(el=>[el,el.inert]);for(const [el] of previousInert)el.inert=true}
+   if(on){previousInert=[document.querySelector('header'),document.querySelector('footer'),document.querySelector('.launch-caption'),document.querySelector('.recent-section'),document.querySelector('.pj-premium-hero'),document.querySelector('.pj-feature-strip')].filter(Boolean).map(el=>[el,el.inert]);for(const [el] of previousInert)el.inert=true}
    else{for(const [el,old] of previousInert)el.inert=old;previousInert=[]}
  }
- const nativeReady=(async()=>{if(!navigator.serviceWorker)return false;try{await navigator.serviceWorker.register('launch-media-sw.js');if(navigator.serviceWorker.controller)return true;return await new Promise(resolve=>{const done=()=>resolve(!!navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',done,{once:true});setTimeout(done,2500)})}catch{return false}})();
+ let nativeReady;const prepareNative=()=>nativeReady||=(async()=>{if(!navigator.serviceWorker)return false;try{await navigator.serviceWorker.register('launch-media-sw.js');if(navigator.serviceWorker.controller)return true;return await new Promise(resolve=>{const done=()=>resolve(!!navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',done,{once:true});setTimeout(done,2500)})}catch{return false}})();
  async function getMedia(){
    if(sourceUrl)return sourceUrl;
    if(sourcePromise)return sourcePromise;
    sourcePromise=(async()=>{
      say('Loading launch film…');
-     if(!nativeFailed&&await nativeReady){sourceUrl='media/launch-v2/stream.mp4';video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=autoWanted;video.src=sourceUrl;video.load();return sourceUrl;}
+     if(!nativeFailed&&await prepareNative()){sourceUrl='media/launch-v2/stream.mp4';video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=autoWanted;video.src=sourceUrl;video.load();return sourceUrl;}
      const parts=new Array(count);let next=0;
      await Promise.all(Array.from({length:4},async()=>{while(next<count){const i=next++,path='media/launch-v2/part-'+String(i).padStart(2,'0')+'.bin';const response=await fetch(path,{cache:'force-cache'});if(!response.ok)throw Error('Video unavailable');const bytes=await response.arrayBuffer();if(bytes.byteLength!==Math.min(partSize,total-i*partSize))throw Error('Incomplete video');parts[i]=bytes;}}));
      const media=new Blob(parts,{type:'video/mp4'});if(media.size!==total)throw Error('Incomplete video');
@@ -57,7 +57,7 @@
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.preventDefault();dock()}else if(open&&e.key==='Tab'&&!stage.contains(document.activeElement)){e.preventDefault();close.focus()}});
  function route(name,autoplay=false){
    if(name!=='home'){video.autoplay=false;if(open)dock(false);++sequence;video.pause();return}
-   if(autoplay&&!launched&&!reduce()){video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=true;expand()}else if(!sourceUrl){getMedia().catch(()=>{});}
+   if(autoplay&&!launched&&!reduce()){video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=true;expand()}else if(!sourceUrl&&!reduce()){getMedia().catch(()=>{});}
  }
  function updates(records){
    const list=$('recentUpdates');list.replaceChildren();
