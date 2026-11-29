@@ -10,12 +10,12 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>.seller-link-field{white-space:pre-wrap;overflow-wrap:anywhere}.seller-link{color:#245b91;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.detail-platforms{display:flex;flex-wrap:wrap;gap:8px}.detail-platform{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;background:#fff;color:#151618;max-width:100%}.detail-platform img,.detail-platform svg{flex:0 0 23px;width:23px;height:23px;object-fit:contain}</style>
 <style>.report-lock-row{margin:0 0 15px}.report-lock-row>span{display:block;margin:0 0 6px;color:var(--muted)}.report-lock-row>div{display:flex;gap:6px;flex-wrap:wrap}.report-lock-row button:disabled{opacity:.6;cursor:not-allowed}</style>
-<link rel="stylesheet" href="design-system.css?v=nav3"><script src="design-system.js?v=1"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151618"><link rel="apple-touch-icon" href="app-icon.svg"></head>
+<link rel="stylesheet" href="design-system.css?v=nav3"><script src="design-system.js?v=1"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151618"><link rel="apple-touch-icon" href="app-icon.svg"><link rel="stylesheet" href="compact-inventory.css?v=1"></head>
 <body>
   <header class="pj-header"><a class="pj-brand" href="./"><img id="brandShield" alt="" width="72" height="80"><span>PEPPER JAY<small>RESEARCH</small></span></a><nav><a class="pj-home" href="./#home">Home</a><details class="pj-nav"><summary>Inventory ▾</summary><div><a href="./#inventory">Inventory</a><a href="admin.html">Manage / Edit</a></div></details><details class="pj-nav"><summary>Calculator ▾</summary><div><a href="./#dose">Peptide Dose</a><a href="./#converter">Unit Converter</a></div></details><a data-personal-inventory="true" href="account.html">My Inventory</a><a class="pj-sign-in" href="account.html">Sign-In</a></nav></header>
   <main>
-    <div class="card" id="out"><p class="muted">Loading…</p></div>
-    <div class="card qr-box" id="qrSec" style="display:none;margin-top:16px">
+    <div class="card compact-detail" id="out"><p class="muted">Loading…</p></div>
+    <details class="compact-section" id="qrSec" style="display:none;margin-top:16px"><summary>QR code &amp; labels</summary><div class="qr-box">
       <h2 style="margin-top:0">QR code</h2>
       <img id="qrPic" alt="QR code" style="width:200px;height:auto;image-rendering:pixelated">
       <p class="muted" style="margin:6px 0 12px">Press and hold the image to save it, or use the buttons.</p>
@@ -24,7 +24,7 @@
         <button class="btn secondary" id="saveFull">Save full label</button>
       </p>
     </div>
-    <div class="card" id="others" style="display:none;margin-top:16px"></div>
+    </details><div class="card" id="others" style="display:none;margin-top:16px"></div>
   </main>
   <script src="pepper-brand.js"></script>
   <script src="app.js"></script><script src="private-reports.js?v=security7"></script><script>document.getElementById("brandShield").src=pepperShield;</script>
@@ -72,21 +72,21 @@
       document.title = p.name + ' · Pepper Jay Research';
       const imgs = (p.images || []).map(safeUrl).filter(Boolean);
       out.innerHTML = `
-        <div class="detail-head"><div class="detail-vial">${vialSvg(p)}</div><div><div class="eyebrow">Peptide record</div><h1>${esc(p.name)}</h1><p class="muted" id="privateSellerHeader">🔒 Sign in to view seller</p><div class="detail-stats">${[["Batch No.","🔒 Sign in to view"],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"],["Endotoxin",p.endotoxin]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b${k==="Batch No."?' id="privateBatchStat"':""}>${esc(v||"—")}</b></div>`).join("")}</div></div></div>
+        <a href="./#inventory">← Back to inventory</a><div class="compact-heading"><div class="eyebrow">Batch details</div><h1>${esc(p.name)}</h1><p class="muted" id="privateSellerHeader">🔒 Sign in to view seller</p></div><div class="compact-body"><div class="detail-vial">${vialSvg(p)}</div><div class="detail-stats">${[["Batch No.","🔒 Sign in to view"],["Mass",p.mass],["Purity",p.purity?p.purity+"%":"—"]].map(([k,v])=>`<div><div class="eyebrow">${k}</div><b${k==="Batch No."?' id="privateBatchStat"':""}>${esc(v||"—")}</b></div>`).join("")}</div></div><a class="btn" href="account.html?add=${encodeURIComponent(p.id)}">＋ Add to my Inventory</a>
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
-        <dl class="facts">
+        <details class="compact-section" open><summary>Analytical testing</summary><dl class="facts"><dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Testing reports</dt><dd id="privateReportArea"><p class="muted">Checking access…</p></dd></dl></details><details class="compact-section"><summary>Manufacturer &amp; contact</summary><dl class="facts">
           <dt>Manufacturer / seller</dt><dd id="privateSellerName">🔒 Sign in to view</dd>
           <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
-          <dt>Batch No.</dt><dd id="privateBatchNumber">🔒 Sign in to view</dd>
+          </dl></details><details class="compact-section"><summary>Purchase &amp; batch information</summary><dl class="facts"><dt>Batch No.</dt><dd id="privateBatchNumber">🔒 Sign in to view</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
           <dt>Price paid</dt><dd>${priceText(p)}</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
-          <dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd><dt>Testing reports</dt><dd id="privateReportArea"><p class="muted">Checking access…</p></dd><dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
+          <dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
           <dt>Added</dt><dd>${fmtDate(p.created)}${p.updated ? ' · updated ' + fmtDate(p.updated) : ''}</dd>
-        </dl>
-        ${imgs.length ? `<div class="photos">${imgs.map(src =>
+        </dl></details>
+        ${imgs.length ? `<details class="compact-section"><summary>Batch photographs</summary><div class="photos">${imgs.map(src =>
           `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(p.name)} photo"></a>`
-        ).join('')}</div>` : ''}
+        ).join('')}</div></details>` : ''}
         <div id="privateReportStatus" role="status"></div>`;
       showPrivateReports(p);
       showPrivateSeller(p);
