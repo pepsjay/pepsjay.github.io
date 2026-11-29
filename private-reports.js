@@ -1,4 +1,4 @@
-/* Authenticated access to private testing reports. No service key in browser. */
+/* Authenticated access to private Lab COAs. No service key in browser. */
 const PJReports=(()=>{
  const base='https://dsgwmhurihhjmprlofdy.supabase.co',key="sb_publishable_Ao3s4XucmE57E0iFGUUucg_ZZDMtYIH",storage='pj-private-session',bucket='pj-private-reports';
  const path=s=>s.split('/').map(encodeURIComponent).join('/');
