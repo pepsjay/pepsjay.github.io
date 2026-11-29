@@ -257,20 +257,20 @@
     "endotoxin": "",
     "capColor": "#f4f4f4",
     "collarColor": "#b82032",
-    "mass": "",
-    "purity": "",
-    "pricePaid": "",
+    "mass": "34",
+    "purity": "99.8",
+    "pricePaid": "145",
     "vialCount": "10",
     "reportAvailability": [
       {
         "n": 1,
-        "link": false,
-        "file": false
+        "link": true,
+        "file": true
       },
       {
         "n": 2,
-        "link": false,
-        "file": false
+        "link": true,
+        "file": true
       },
       {
         "n": 3,
@@ -278,7 +278,10 @@
         "file": false
       }
     ],
-    "images": [],
-    "created": "2026-11-29T01:58:52.157Z"
+    "images": [
+      "images/tirzepatide-30mg-6xeyh-1-mx171mbq.jpg"
+    ],
+    "created": "2026-11-29T01:58:52.157Z",
+    "updated": "2026-11-29T02:02:11.223Z"
   }
 ]
