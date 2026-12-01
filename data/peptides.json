@@ -355,5 +355,41 @@
       "images/tirzepatide-30mg-t30-wxcjt-1-mx4wxcjt.jpg"
     ],
     "created": "2026-12-01T16:30:00.023Z"
+  },
+  {
+    "id": "retatrutide-30mg-r30-x6dob",
+    "name": "Retatrutide 30mg (R30)",
+    "code": "d7rs",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#1f2328",
+    "collarColor": "",
+    "mass": "30 mg",
+    "purity": "",
+    "pricePaid": "200",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/retatrutide-30mg-r30-x6dob-1-mx4x6dob.jpg"
+    ],
+    "created": "2026-12-01T16:37:03.447Z"
   }
 ]
