@@ -391,5 +391,41 @@
       "images/retatrutide-30mg-r30-x6dob-1-mx4x6dob.jpg"
     ],
     "created": "2026-12-01T16:37:03.447Z"
+  },
+  {
+    "id": "tirzepatide-15mg-t15-6y132",
+    "name": "Tirzepatide 15mg (T15)",
+    "code": "xd7y",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#c9a227",
+    "collarColor": "#0f766e",
+    "mass": "15",
+    "purity": "",
+    "pricePaid": "",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/tirzepatide-15mg-t15-6y132-1-mx56y133.jpg"
+    ],
+    "created": "2026-12-01T21:10:27.472Z"
   }
 ]
