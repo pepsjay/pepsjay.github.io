@@ -319,5 +319,41 @@
       "images/mazdutide-12-8cq1t-1-mx18cq1u.jpg"
     ],
     "created": "2026-11-29T02:38:50.217Z"
+  },
+  {
+    "id": "tirzepatide-30mg-t30-wxcjt",
+    "name": "Tirzepatide 30mg (T30)",
+    "code": "awhz",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#a7adb4",
+    "collarColor": "",
+    "mass": "30",
+    "purity": "",
+    "pricePaid": "100",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/tirzepatide-30mg-t30-wxcjt-1-mx4wxcjt.jpg"
+    ],
+    "created": "2026-12-01T16:30:00.023Z"
   }
 ]
