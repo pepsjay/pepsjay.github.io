@@ -17,3 +17,5 @@ jobs:
       - run: npm install --no-save @playwright/test @axe-core/playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/design-regression.cjs
+
+      - run: node tests/phase1-account.cjs
