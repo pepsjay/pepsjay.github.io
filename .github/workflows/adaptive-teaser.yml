@@ -17,6 +17,7 @@ jobs:
       - name: Encode lightweight preview
         run: |
           cat media/launch-v2/part-*.bin > /tmp/launch.mp4
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/launch.mp4 -c copy -movflags +faststart media/launch-v2/full.mp4
           ffmpeg -hide_banner -loglevel error -y -ss 3 -i /tmp/launch.mp4 -t 8 -an -vf 'scale=640:-2,fps=20' -c:v libx264 -pix_fmt yuv420p -b:v 350k -maxrate 400k -bufsize 400k -movflags +faststart media/launch-v2/teaser.mp4
           test "$(wc -c < media/launch-v2/teaser.mp4)" -le 512000
           wc -c media/launch-v2/teaser.mp4
@@ -30,7 +31,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add media/launch-v2/teaser.mp4
+          git add media/launch-v2/teaser.mp4 media/launch-v2/full.mp4
           if ! git diff --cached --quiet; then git commit -m "Add optimized eight-second cinematic preview"; git push origin HEAD:fix/phase1-account-regression; fi
       - uses: actions/setup-node@v4
         with:
@@ -39,6 +40,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/adaptive-launch.cjs
       - run: node tests/premium-audit.cjs
+        if: always()
       - name: Lighthouse mobile
         if: always()
         run: |
