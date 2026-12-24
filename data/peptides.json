@@ -675,5 +675,41 @@
       "images/retatrutide-12mg-r12-y1q3q-1-my1y1q3q.jpg"
     ],
     "created": "2026-12-24T19:17:49.517Z"
+  },
+  {
+    "id": "tirzepatide-15mg-t15-yy9x3",
+    "name": "Tirzepatide 15mg (T15)",
+    "code": "hgu5",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "2.14 Eu/vial",
+    "capColor": "#ffbf00",
+    "collarColor": "#39804b",
+    "mass": "15mg",
+    "purity": "99.6",
+    "pricePaid": "45.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/tirzepatide-15mg-t15-yy9x3-1-my1yy9x3.jpg"
+    ],
+    "created": "2026-12-24T19:43:07.555Z"
   }
 ]
