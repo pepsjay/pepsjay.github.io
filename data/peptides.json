@@ -639,5 +639,41 @@
     ],
     "images": [],
     "created": "2026-12-24T19:14:05.548Z"
+  },
+  {
+    "id": "retatrutide-12mg-r12-y1q3q",
+    "name": "Retatrutide 12mg (R12)",
+    "code": "udsh",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "1.03 EU/vial",
+    "capColor": "#f4f4f4",
+    "collarColor": "#40e0d0",
+    "mass": "12mg",
+    "purity": "99.2",
+    "pricePaid": "65.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/retatrutide-12mg-r12-y1q3q-1-my1y1q3q.jpg"
+    ],
+    "created": "2026-12-24T19:17:49.517Z"
   }
 ]
