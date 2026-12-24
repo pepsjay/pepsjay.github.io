@@ -711,5 +711,41 @@
       "images/tirzepatide-15mg-t15-yy9x3-1-my1yy9x3.jpg"
     ],
     "created": "2026-12-24T19:43:07.555Z"
+  },
+  {
+    "id": "eloralintide-10mg-e10-00aqh",
+    "name": "Eloralintide 10mg (E10)",
+    "code": "2fbp",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#1f2328",
+    "collarColor": "#4169e1",
+    "mass": "10mg",
+    "purity": "99.8",
+    "pricePaid": "275.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/eloralintide-10mg-e10-00aqh-1-my200aqh.jpg"
+    ],
+    "created": "2026-12-24T20:12:41.258Z"
   }
 ]
