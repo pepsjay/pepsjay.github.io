@@ -463,5 +463,41 @@
       "images/retatrutide-30mg-r30-1rwen-1-mxw1rweo.jpg"
     ],
     "created": "2026-12-20T16:15:36.672Z"
+  },
+  {
+    "id": "glow-80mg-qhil0",
+    "name": "GLOW 80mg",
+    "code": "b3y4",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "2.33 EU/Vial",
+    "capColor": "#c9a227",
+    "collarColor": "#7952a2",
+    "mass": "70mg",
+    "purity": "",
+    "pricePaid": "125.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/glow-80mg-qhil0-1-my1qhil0.jpg"
+    ],
+    "created": "2026-12-24T15:46:12.273Z"
   }
 ]
