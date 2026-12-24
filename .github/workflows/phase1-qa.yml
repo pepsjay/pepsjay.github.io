@@ -1,0 +1,21 @@
+name: Phase 1 account QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check account.js && node --check my-dosing.js && node --check private-reports.js
+      - run: npm install --no-save @playwright/test @axe-core/playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/design-regression.cjs
+
+      - run: node tests/phase1-account.cjs
