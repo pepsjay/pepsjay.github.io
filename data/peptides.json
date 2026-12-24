@@ -499,5 +499,41 @@
       "images/glow-80mg-qhil0-1-my1qhil0.jpg"
     ],
     "created": "2026-12-24T15:46:12.273Z"
+  },
+  {
+    "id": "5-amino-1mq-40mg-rzhk4",
+    "name": "5-Amino-1MQ 40mg",
+    "code": "m4wk",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#1f2328",
+    "collarColor": "#0f766e",
+    "mass": "40mg",
+    "purity": "",
+    "pricePaid": "50.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/5-amino-1mq-40mg-rzhk4-1-my1rzhk4.jpg"
+    ],
+    "created": "2026-12-24T16:28:06.484Z"
   }
 ]
