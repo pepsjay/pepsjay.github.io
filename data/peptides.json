@@ -607,5 +607,37 @@
       "images/retatrutide-30mg-r30-whgvc-1-my1whgvc.jpg"
     ],
     "created": "2026-12-24T18:34:03.623Z"
+  },
+  {
+    "id": "retatrutide-12mg-r12-xx0uw",
+    "name": "Retatrutide 12mg (R12)",
+    "code": "8vx4",
+    "sellerPlatforms": [],
+    "endotoxin": "",
+    "capColor": "#a7adb4",
+    "collarColor": "",
+    "mass": "",
+    "purity": "",
+    "pricePaid": "",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [],
+    "created": "2026-12-24T19:14:05.548Z"
   }
 ]
