@@ -571,5 +571,41 @@
       "images/tirzepatide-60mg-t60-u83lr-1-my1u83lr.jpg"
     ],
     "created": "2026-12-24T17:30:47.216Z"
+  },
+  {
+    "id": "retatrutide-30mg-r30-whgvc",
+    "name": "Retatrutide 30mg (R30)",
+    "code": "vv82",
+    "sellerPlatforms": [
+      "Telegram"
+    ],
+    "endotoxin": "",
+    "capColor": "#1f2328",
+    "collarColor": "#808080",
+    "mass": "30mg",
+    "purity": "99.7",
+    "pricePaid": "125.00",
+    "vialCount": "10",
+    "reportAvailability": [
+      {
+        "n": 1,
+        "link": true,
+        "file": true
+      },
+      {
+        "n": 2,
+        "link": false,
+        "file": false
+      },
+      {
+        "n": 3,
+        "link": false,
+        "file": false
+      }
+    ],
+    "images": [
+      "images/retatrutide-30mg-r30-whgvc-1-my1whgvc.jpg"
+    ],
+    "created": "2026-12-24T18:34:03.623Z"
   }
 ]
