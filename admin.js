@@ -1,7 +1,7 @@
 // Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
 const $ = id => document.getElementById(id);
 const KEY = 'pepperProductionSettings';
-let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
+let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); delete S.token; sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {}
 let current = [];        // peptide list as last loaded from GitHub
 let editing = null;      // entry being edited, or null
 
@@ -44,8 +44,9 @@ function readSettings() {
 }));
 $('saveSettings').onclick = () => {
   readSettings();
-  sessionStorage.setItem(KEY, JSON.stringify(S));
-  status('settingsStatus', 'ok', 'Saved on this device.');
+  const {token,...safeSettings}=S;
+  sessionStorage.setItem(KEY, JSON.stringify(safeSettings));
+  status('settingsStatus', 'ok', 'Settings saved. Token retained only until this page closes or reloads.');
   refreshList();
 };
 $('testSettings').onclick = async () => {
@@ -107,7 +108,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['batch','seller','sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['batch','seller','sellerLink','sellerWebsite','sellerContact','pricePaid','vialCount','sellerPlatforms','reportAvailability'].includes(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -214,6 +215,7 @@ $('form').addEventListener('submit', async e => {
       ...(editing ? { updated: new Date().toISOString() } : {}),
     };
 
+    await PJReports.admin(S.token,{action:'catalog_metadata',peptide_id:id,metadata:Object.fromEntries(['pricePaid','vialCount','sellerPlatforms','reportAvailability'].map(k=>[k,entry[k]]))});
     status('formStatus', 'info', 'Saving page…');
     current = await saveData(list => {
       const i = list.findIndex(p => p.id === id);
@@ -364,7 +366,7 @@ async function refreshList() {
     // Read straight from GitHub when connected (always fresh); otherwise from the published site.
     current = S.token ? (await getData()).list : await loadPeptides();
   } catch (e) { current = await loadPeptides(); }
-  try{const [names,batches]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers()]);current=current.map(p=>({...p,seller:names[p.id]||'',batch:batches[p.id]||''}));}catch{current=current.map(({seller,batch,...p})=>p);}
+  try{const [names,batches,metadata]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers(),PJReports.catalogMetadata()]);current=current.map(p=>({...p,...metadata[p.id],seller:names[p.id]||'',batch:batches[p.id]||''}));}catch{current=current.map(({seller,batch,...p})=>p);}
   renderRows();
 }
 

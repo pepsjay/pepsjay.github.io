@@ -12,236 +12,86 @@
     ],
     "created": "2026-11-27T21:53:13.352Z",
     "updated": "2026-11-27T22:08:36.193Z",
-    "sellerPlatforms": [],
     "endotoxin": "",
-    "collarColor": "",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ]
+    "collarColor": ""
   },
   {
     "id": "tirzepatide-60mg-t60-lpig8",
     "name": "Tirzepatide 60mg (T60)",
     "code": "pkm5",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "6.99 EU/Vial",
     "capColor": "#c62828",
     "collarColor": "",
     "mass": "68",
     "purity": "99.8",
-    "pricePaid": "130.00",
-    "vialCount": "10",
     "images": [
       "images/tirzepatide-60mg-t60-lpig8-1-mx0lpig9.jpg"
     ],
-    "created": "2026-11-28T16:04:55.865Z",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": true,
-        "file": true
-      }
-    ]
+    "created": "2026-11-28T16:04:55.865Z"
   },
   {
     "id": "tesamorelin-10mg-m1ada",
     "name": "Tesamorelin 10mg",
     "code": "abmt",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "1.05 EU/Vial",
     "capColor": "#f4f4f4",
     "collarColor": "#d4af37",
     "mass": "10.8",
     "purity": "99.6",
-    "pricePaid": "125.00",
-    "vialCount": "10",
     "images": [
       "images/tesamorelin-10mg-m1ada-1-mx0m1adb.jpg"
     ],
-    "created": "2026-11-28T16:14:05.253Z",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": true,
-        "file": true
-      }
-    ]
+    "created": "2026-11-28T16:14:05.253Z"
   },
   {
     "id": "retatrutide-40mg-r40-m8izr",
     "name": "Retatrutide 40mg (R40)",
     "code": "jn2t",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "2.8 EU/Vial",
     "capColor": "#a4d233",
     "collarColor": "",
     "mass": "46",
     "purity": "99.8",
-    "pricePaid": "190.00",
-    "vialCount": "10",
     "images": [
       "images/retatrutide-40mg-r40-m8izr-1-mx0m8izs.jpg"
     ],
-    "created": "2026-11-28T16:19:41.702Z",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ]
+    "created": "2026-11-28T16:19:41.702Z"
   },
   {
     "id": "klow-80mg-mrk6v",
     "name": "KLOW 80mg",
     "code": "yj6r",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "2.5 EU/Vial",
     "capColor": "#1f2328",
     "collarColor": "#b82032",
     "mass": "Klow 82mg (KPV 10.79 mg, BPC-157\t12.13 mg, TB-500 (TB4) 10.59 mg)",
     "purity": "",
-    "pricePaid": "185.00",
-    "vialCount": "10",
     "images": [
       "images/klow-80mg-mrk6v-1-mx0mrk6v.jpg"
     ],
-    "created": "2026-11-28T16:34:29.528Z",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ]
+    "created": "2026-11-28T16:34:29.528Z"
   },
   {
     "id": "bpc157-10mg-rmo75",
     "name": "BPC—157 10mg",
     "code": "qdr6",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "4.0 EU/Vial",
     "capColor": "#fa8072",
     "collarColor": "#40e0d0",
     "mass": "13",
     "purity": "99.8",
-    "pricePaid": "50.00",
-    "vialCount": "10",
     "images": [],
-    "created": "2026-11-28T18:50:37.730Z",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ]
+    "created": "2026-11-28T18:50:37.730Z"
   },
   {
     "id": "bpc157-10mg-38c16",
     "name": "BPC—157 10mg",
     "code": "46c3",
-    "sellerPlatforms": [
-      "E-Mail"
-    ],
     "endotoxin": "",
     "capColor": "#a7adb4",
     "collarColor": "",
     "mass": "11.05",
     "purity": "99.7",
-    "pricePaid": "40",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/bpc157-10mg-38c16-1-mx138c17.jpg"
     ],
@@ -251,33 +101,11 @@
     "id": "tirzepatide-30mg-6xeyh",
     "name": "Tirzepatide 30mg",
     "code": "q6sb",
-    "sellerPlatforms": [
-      "E-Mail"
-    ],
     "endotoxin": "",
     "capColor": "#f4f4f4",
     "collarColor": "#b82032",
     "mass": "34",
     "purity": "99.8",
-    "pricePaid": "145",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/tirzepatide-30mg-6xeyh-1-mx171mbq.jpg"
     ],
@@ -288,33 +116,11 @@
     "id": "mazdutide-12-8cq1t",
     "name": "Mazdutide 12",
     "code": "v2bw",
-    "sellerPlatforms": [
-      "E-Mail"
-    ],
     "endotoxin": "",
     "capColor": "#1e5bb8",
     "collarColor": "#22252a",
     "mass": "13.5",
     "purity": "99.5",
-    "pricePaid": "",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/mazdutide-12-8cq1t-1-mx18cq1u.jpg"
     ],
@@ -324,33 +130,11 @@
     "id": "tirzepatide-30mg-t30-wxcjt",
     "name": "Tirzepatide 30mg (T30)",
     "code": "awhz",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#a7adb4",
     "collarColor": "",
     "mass": "30",
     "purity": "",
-    "pricePaid": "100",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/tirzepatide-30mg-t30-wxcjt-1-mx4wxcjt.jpg"
     ],
@@ -360,33 +144,11 @@
     "id": "retatrutide-30mg-r30-x6dob",
     "name": "Retatrutide 30mg (R30)",
     "code": "d7rs",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#1f2328",
     "collarColor": "",
     "mass": "30 mg",
     "purity": "",
-    "pricePaid": "200",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/retatrutide-30mg-r30-x6dob-1-mx4x6dob.jpg"
     ],
@@ -396,33 +158,11 @@
     "id": "tirzepatide-15mg-t15-6y132",
     "name": "Tirzepatide 15mg (T15)",
     "code": "xd7y",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#c9a227",
     "collarColor": "#0f766e",
     "mass": "15",
     "purity": "",
-    "pricePaid": "",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/tirzepatide-15mg-t15-6y132-1-mx56y133.jpg"
     ],
@@ -432,33 +172,11 @@
     "id": "retatrutide-30mg-r30-1rwen",
     "name": "Retatrutide 30mg (R30)",
     "code": "8a8m",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "6.48",
     "capColor": "#6a3fb5",
     "collarColor": "",
     "mass": "30 mg",
     "purity": "99.6",
-    "pricePaid": "397.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/retatrutide-30mg-r30-1rwen-1-mxw1rweo.jpg"
     ],
@@ -468,33 +186,11 @@
     "id": "glow-80mg-qhil0",
     "name": "GLOW 80mg",
     "code": "b3y4",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "2.33 EU/Vial",
     "capColor": "#c9a227",
     "collarColor": "#7952a2",
     "mass": "70mg",
     "purity": "",
-    "pricePaid": "125.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/glow-80mg-qhil0-1-my1qhil0.jpg"
     ],
@@ -504,33 +200,11 @@
     "id": "5-amino-1mq-40mg-rzhk4",
     "name": "5-Amino-1MQ 40mg",
     "code": "m4wk",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#1f2328",
     "collarColor": "#0f766e",
     "mass": "40mg",
     "purity": "",
-    "pricePaid": "50.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/5-amino-1mq-40mg-rzhk4-1-my1rzhk4.jpg"
     ],
@@ -540,33 +214,11 @@
     "id": "tirzepatide-60mg-t60-u83lr",
     "name": "Tirzepatide 60mg (T60)",
     "code": "xa54",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#1f2328",
     "collarColor": "#d9c5a5",
     "mass": "60mg",
     "purity": "99.8",
-    "pricePaid": "110.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/tirzepatide-60mg-t60-u83lr-1-my1u83lr.jpg"
     ],
@@ -576,33 +228,11 @@
     "id": "retatrutide-30mg-r30-whgvc",
     "name": "Retatrutide 30mg (R30)",
     "code": "vv82",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#1f2328",
     "collarColor": "#808080",
     "mass": "30mg",
     "purity": "99.7",
-    "pricePaid": "125.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/retatrutide-30mg-r30-whgvc-1-my1whgvc.jpg"
     ],
@@ -612,31 +242,11 @@
     "id": "retatrutide-12mg-r12-xx0uw",
     "name": "Retatrutide 12mg (R12)",
     "code": "8vx4",
-    "sellerPlatforms": [],
     "endotoxin": "",
     "capColor": "#a7adb4",
     "collarColor": "",
     "mass": "",
     "purity": "",
-    "pricePaid": "",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 2,
-        "link": false,
-        "file": false
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [],
     "created": "2026-12-24T19:14:05.548Z"
   },
@@ -644,33 +254,11 @@
     "id": "retatrutide-12mg-r12-y1q3q",
     "name": "Retatrutide 12mg (R12)",
     "code": "udsh",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "1.03 EU/vial",
     "capColor": "#f4f4f4",
     "collarColor": "#40e0d0",
     "mass": "12mg",
     "purity": "99.2",
-    "pricePaid": "65.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/retatrutide-12mg-r12-y1q3q-1-my1y1q3q.jpg"
     ],
@@ -680,33 +268,11 @@
     "id": "tirzepatide-15mg-t15-yy9x3",
     "name": "Tirzepatide 15mg (T15)",
     "code": "hgu5",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "2.14 Eu/vial",
     "capColor": "#ffbf00",
     "collarColor": "#39804b",
     "mass": "15mg",
     "purity": "99.6",
-    "pricePaid": "45.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/tirzepatide-15mg-t15-yy9x3-1-my1yy9x3.jpg"
     ],
@@ -716,33 +282,11 @@
     "id": "eloralintide-10mg-e10-00aqh",
     "name": "Eloralintide 10mg (E10)",
     "code": "2fbp",
-    "sellerPlatforms": [
-      "Telegram"
-    ],
     "endotoxin": "",
     "capColor": "#1f2328",
     "collarColor": "#4169e1",
     "mass": "10mg",
     "purity": "99.8",
-    "pricePaid": "275.00",
-    "vialCount": "10",
-    "reportAvailability": [
-      {
-        "n": 1,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 2,
-        "link": true,
-        "file": true
-      },
-      {
-        "n": 3,
-        "link": false,
-        "file": false
-      }
-    ],
     "images": [
       "images/eloralintide-10mg-e10-00aqh-1-my200aqh.jpg"
     ],
