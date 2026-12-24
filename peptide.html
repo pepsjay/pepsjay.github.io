@@ -27,7 +27,7 @@
     </details><details class="compact-section" id="others" style="display:none;margin-top:16px"></details>
   </main>
   <script src="pepper-brand.js"></script>
-  <script src="app.js"></script><script src="private-reports.js?v=phase1qa1"></script><script>document.getElementById("brandShield").src=pepperShield;</script>
+  <script src="app.js"></script><script src="private-reports.js?v=phase3functional1"></script><script>document.getElementById("brandShield").src=pepperShield;</script>
   <script>
     const id = new URLSearchParams(location.search).get('id');
     const out = document.getElementById('out');
@@ -76,10 +76,10 @@
         <p class="muted" style="margin-top:0">${purityPill(p.purity)}</p>
         <details class="compact-section" open><summary>Analytical testing</summary><dl class="facts"><dt>Endotoxin</dt><dd>${esc(p.endotoxin)||"—"}</dd></dl><div id="privateReportArea" class="coa-grid"><p class="muted">Checking access…</p></div></details><details class="compact-section"><summary>Manufacturer &amp; contact</summary><dl class="facts">
           <dt>Manufacturer / seller</dt><dd id="privateSellerName">🔒 Sign in to view</dd>
-          <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd>${platformDisplay(p.sellerPlatforms)}</dd>
+          <dt>Seller Website</dt><dd class="seller-link-field" id="privateSellerWebsite"><span class="muted">🔒 Sign in to view</span></dd><dt>Seller Contact</dt><dd class="seller-link-field" id="privateSellerContact"><span class="muted">🔒 Sign in to view</span></dd><dt>Contact platforms</dt><dd id="privatePlatforms">🔒 Sign in to view</dd>
           </dl></details><details class="compact-section"><summary>Purchase &amp; batch information</summary><dl class="facts"><dt>Batch No.</dt><dd id="privateBatchNumber">🔒 Sign in to view</dd>
           <dt>Mass</dt><dd>${esc(p.mass) || '—'}</dd>
-          <dt>Price paid</dt><dd>${priceText(p)}</dd>
+          <dt>Price paid</dt><dd id="privatePrice">🔒 Sign in to view</dd>
           <dt>Purity</dt><dd>${p.purity !== '' && p.purity != null ? esc(p.purity) + '%' : '—'}</dd>
           <dt>QR code</dt><dd>${p.code ? esc(p.code.toUpperCase()) : '—'}</dd>
           <dt>Added</dt><dd>${fmtDate(p.created)}${p.updated ? ' · updated ' + fmtDate(p.updated) : ''}</dd>
@@ -97,11 +97,12 @@
     async function showPrivateSeller(p) {
       const website=document.getElementById('privateSellerWebsite'),contact=document.getElementById('privateSellerContact'),name=document.getElementById('privateSellerName'),header=document.getElementById('privateSellerHeader'),batch=document.getElementById('privateBatchNumber'),stat=document.getElementById('privateBatchStat');
       if(!website||!contact||!name||!header||!batch||!stat)return;
-      const lock=()=>{for(const el of [website,contact,name,header,batch,stat])el.innerHTML='<a class="seller-link" href="'+esc(PJReports.signInHref())+'">🔒 Sign in to view</a>';};
+      const platforms=document.getElementById('privatePlatforms'),price=document.getElementById('privatePrice');
+      const lock=()=>{for(const el of [website,contact,name,header,batch,stat,platforms,price])el.innerHTML='<a class="seller-link" href="'+esc(PJReports.signInHref())+'">🔒 Sign in to view</a>';};
       lock();
-      try{const details=await PJReports.seller(p.id);if(!PJReports.hasSession())return;name.textContent=header.textContent=details.seller_name||'—';batch.textContent=stat.textContent=details.batch_number||'—';showQR({...p,seller:details.seller_name,batch:details.batch_number});website.innerHTML=sellerLinks(details.seller_website);contact.innerHTML=sellerLinks(details.seller_contact);}catch{lock()}
+      try{const owner=PJReports.session()?.user?.id;const [details,metadata]=await Promise.all([PJReports.seller(p.id),PJReports.catalogMetadata()]);if(!owner||PJReports.session()?.user?.id!==owner)return;platforms.innerHTML=platformDisplay(metadata[p.id]?.sellerPlatforms);price.textContent=priceText(metadata[p.id]||{});name.textContent=header.textContent=details.seller_name||'—';batch.textContent=stat.textContent=details.batch_number||'—';showQR({...p,seller:details.seller_name,batch:details.batch_number});website.innerHTML=sellerLinks(details.seller_website);contact.innerHTML=sellerLinks(details.seller_contact);}catch{lock()}
     }
-    window.addEventListener('pagehide',()=>{for(const id of ['privateSellerWebsite','privateSellerContact','privateSellerName','privateSellerHeader','privateBatchNumber','privateBatchStat']){const el=document.getElementById(id);if(el)el.textContent='🔒 Sign in to view';}});
+    window.addEventListener('pagehide',()=>{for(const id of ['privateSellerWebsite','privateSellerContact','privateSellerName','privateSellerHeader','privateBatchNumber','privateBatchStat','privatePlatforms','privatePrice']){const el=document.getElementById(id);if(el)el.textContent='🔒 Sign in to view';}});
     window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
     async function showPrivateReports(p) {
       const area=document.getElementById('privateReportArea');if(!area)return;
