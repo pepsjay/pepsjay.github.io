@@ -1,7 +1,7 @@
 // Admin page: saves entries + files to GitHub via the REST API, generates QR codes.
 const $ = id => document.getElementById(id);
 const KEY = 'pepperProductionSettings';
-let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
+let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}'); delete S.token; sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {}
 let current = [];        // peptide list as last loaded from GitHub
 let editing = null;      // entry being edited, or null
 
@@ -44,8 +44,9 @@ function readSettings() {
 }));
 $('saveSettings').onclick = () => {
   readSettings();
-  sessionStorage.setItem(KEY, JSON.stringify(S));
-  status('settingsStatus', 'ok', 'Saved on this device.');
+  const {token,...safeSettings}=S;
+  sessionStorage.setItem(KEY, JSON.stringify(safeSettings));
+  status('settingsStatus', 'ok', 'Settings saved. Token retained only until this page closes or reloads.');
   refreshList();
 };
 $('testSettings').onclick = async () => {
