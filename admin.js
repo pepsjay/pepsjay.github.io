@@ -365,7 +365,7 @@ async function refreshList() {
     // Read straight from GitHub when connected (always fresh); otherwise from the published site.
     current = S.token ? (await getData()).list : await loadPeptides();
   } catch (e) { current = await loadPeptides(); }
-  try{const [names,batches]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers()]);current=current.map(p=>({...p,seller:names[p.id]||'',batch:batches[p.id]||''}));}catch{current=current.map(({seller,batch,...p})=>p);}
+  try{const [names,batches,metadata]=await Promise.all([PJReports.sellerNames(),PJReports.batchNumbers(),PJReports.catalogMetadata()]);current=current.map(p=>({...p,...metadata[p.id],seller:names[p.id]||'',batch:batches[p.id]||''}));}catch{current=current.map(({seller,batch,...p})=>p);}
   renderRows();
 }
 
