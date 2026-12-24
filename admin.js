@@ -108,7 +108,7 @@ async function putFile(path, b64, message, sha) {
 async function saveData(mutate, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const { list, sha } = await getData();
-    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['batch','seller','sellerLink','sellerWebsite','sellerContact'].includes(k))delete n[k];return n;});
+    const next = mutate(list).map(p=>{const n={...p};for(const k of Object.keys(n))if(/^report(?:Url|File)(?:[23])?$/.test(k)||['batch','seller','sellerLink','sellerWebsite','sellerContact','pricePaid','vialCount','sellerPlatforms','reportAvailability'].includes(k))delete n[k];return n;});
     try {
       await putFile('data/peptides.json', b64FromText(JSON.stringify(next, null, 2) + '\n'), message, sha);
       return next;
@@ -215,6 +215,7 @@ $('form').addEventListener('submit', async e => {
       ...(editing ? { updated: new Date().toISOString() } : {}),
     };
 
+    await PJReports.admin(S.token,{action:'catalog_metadata',peptide_id:id,metadata:Object.fromEntries(['pricePaid','vialCount','sellerPlatforms','reportAvailability'].map(k=>[k,entry[k]]))});
     status('formStatus', 'info', 'Saving page…');
     current = await saveData(list => {
       const i = list.findIndex(p => p.id === id);
